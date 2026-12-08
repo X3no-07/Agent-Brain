@@ -9,7 +9,9 @@
 - Agent-DesignKit 的 `SKILL.md` 与 `routing/ROUTING.md`
 - Agent-Memory、Agent-Research、Agent-Code、Agent-Review 的 `PLAYBOOK.md`
 
-以上只验证当前连接的读取权限和文件存在。其他助手可能没有私有库权限，Memory 的真实共享记录和自动同步尚未验证。
+以上是第一版时的入口检查，只验证当时连接的读取权限和文件存在。其他助手可能没有私有库权限。
+
+后续接入共享记忆时，已通过当前 GitHub 连接实际读取 Agent-Memory 私有仓库中的全局和项目记录，并在独立目录运行其本地测试。多副本并发测试使用本地 Git 远端，其他 AI 的独立账号尚未验证。具体操作与权限要求见 Agent-Memory 的 STORAGE.md。
 
 ## 路由自查
 

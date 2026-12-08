@@ -5,7 +5,7 @@
 | 能力库 | 何时读取 | 可读取的入口 | 缺失时 |
 | --- | --- | --- | --- |
 | Agent-DesignKit | 设计、改版、界面视觉、动效或视觉审查 | [SKILL.md](https://github.com/X3no-07/Agent-DesignKit/blob/main/SKILL.md)，再按需读该库的路由和设计原则 | 沿用项目设计规范，检查布局和状态，能运行则查看效果 |
-| Agent-Memory | 任务依赖过去的项目决定、偏好或交接记录 | [PLAYBOOK.md](https://github.com/X3no-07/Agent-Memory/blob/main/PLAYBOOK.md) | 查当前对话、项目文档和实际代码，不把猜测当成记忆 |
+| Agent-Memory | 任务依赖过去的项目决定、偏好或交接记录 | [PLAYBOOK.md](https://github.com/X3no-07/Agent-Memory/blob/main/PLAYBOOK.md)，再读取适用范围中的共享记录 | 查当前对话、项目文档和实际代码，不把猜测当成记忆 |
 | Agent-Research | 需要外部查证、论文调研、资料对比或检验来源 | [PLAYBOOK.md](https://github.com/X3no-07/Agent-Research/blob/main/PLAYBOOK.md) | 用可用的搜索和原始资料核实，查不到就说明 |
 | Agent-Code | 需要实现、调试、重构、脚本或测试 | [PLAYBOOK.md](https://github.com/X3no-07/Agent-Code/blob/main/PLAYBOOK.md) | 查看项目结构、定位相关代码并运行适当测试 |
 | Agent-Review | 用户要求审查、验收，或结果需要对照需求验证 | [PLAYBOOK.md](https://github.com/X3no-07/Agent-Review/blob/main/PLAYBOOK.md) | 按原需求、实际结果和边界条件逐项检查 |
@@ -25,4 +25,4 @@
 
 DesignKit 和 Memory 当前是私有库，能否读取取决于当前助手和用户的授权。一个库打不开时继续其他可完成的步骤，在结果中说清楚缺少的手册与受影响部分。若完成目标确实依赖缺失内容，指出具体阻碍。
 
-记忆手册和云端记录是不同的东西。即使读到 Memory 手册，也要检查实际记录是否存在。写入需要用户授权及可用的私有存储，公开仓库里不要复制私人记录。
+共享记录位于 Agent-Memory 私有仓库的 `records/global/` 和 `records/<项目范围>/`。选用 Memory 时按其手册读取最新记录、来源、替代关系和冲突提示。即使读到 Memory 手册，也要确认实际记录是否可读。写入需要用户授权和仓库权限，完成后确认云端结果。公开仓库里不要复制私人记录。
