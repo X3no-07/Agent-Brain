@@ -9,7 +9,7 @@
 | Agent-Research | 需要外部查证、论文调研、资料对比或检验来源 | [PLAYBOOK.md](https://github.com/X3no-07/Agent-Research/blob/main/PLAYBOOK.md) | 用可用的搜索和原始资料核实，查不到就说明 |
 | Agent-Code | 需要实现、调试、重构、脚本或测试 | [PLAYBOOK.md](https://github.com/X3no-07/Agent-Code/blob/main/PLAYBOOK.md) | 查看项目结构、定位相关代码并运行适当测试 |
 | Agent-Review | 用户要求审查、验收，或结果需要对照需求验证 | [PLAYBOOK.md](https://github.com/X3no-07/Agent-Review/blob/main/PLAYBOOK.md) | 按原需求、实际结果和边界条件逐项检查 |
-| Agent-Learn | 预习、看图讲课、零基础学习、费曼学习、作业辅导、考前冲刺、错题复盘或长期复习 | [agent-learn/SKILL.md](agent-learn/SKILL.md) 与本课程记录 | 按已知材料先问目标与基础，再用短题和反馈推进 |
+| Agent-Learn | 预习、看图讲课、零基础学习、费曼学习、作业辅导、考前冲刺、错题复盘或长期复习 | [agent-learn/SKILL.md](agent-learn/SKILL.md) 与本课程记录 | 沿用已确认需求，用短题、一次提示和学生复述推进。接力读取失败时用用户提供的记录继续 |
 
 ## 组合规则
 
@@ -24,7 +24,10 @@
 
 ## 查找 Skill 和工具
 
-先核对当前平台已经列出的技能、工具和权限。缺工作方法时查 [find-skills](https://www.skills.sh/vercel-labs/skills/find-skills) 或维护者的技能库。缺 OCR、浏览器、检索接口等执行能力时查当前平台的插件或 MCP 目录、项目依赖和官方工具。按输入格式、运行环境、权限和维护来源筛选，用一份小样确认输出后再纳入项目流程。
+1. 记下任务缺少的方法、数据或执行能力，以及必须通过的样例。
+2. 优先核对现有技能、工具和权限。缺工作方法时查 [find-skills](https://github.com/vercel-labs/skills/tree/main/skills/find-skills) 或维护者仓库。缺执行能力时查现有连接器、[MCP Registry](https://registry.modelcontextprotocol.io/) 和官方项目。
+3. 以同一输入比较候选。核对输入格式、环境、权限、维护、许可证和运行成本。安装或连接前核对实际版本及其所需访问。
+4. 运行最小有代表性的样例，记录采用或放弃的理由。区分已发现、可调用、样例通过和本任务实际使用。
 
 ## 无法访问时
 

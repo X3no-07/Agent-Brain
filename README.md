@@ -17,6 +17,7 @@ AI 需要能访问所引用的文件。Agent-DesignKit 和 Agent-Memory 目前�
 - [PLAYBOOK.md](PLAYBOOK.md) 包含从理解任务到交付的执行流程。
 - [ROUTES.md](ROUTES.md) 列出何时读取哪本手册，以及访问失败时的做法。
 - [WORKFLOWS.md](WORKFLOWS.md) 给出修改代码、扫描 PDF、排查故障、研究实验、方案评审和接力的通用流程。
+- [Agent-Learn](agent-learn/SKILL.md) 提供试错、费曼复述、独立变式与课后回测。
 - [CHECK.md](CHECK.md) 提供可复用的路由验收案例。
 - [TEMPLATE.md](TEMPLATE.md) 是复杂任务的可选记录模板。
 - [REFERENCES.md](REFERENCES.md) 记录参考项目和依赖情况。
@@ -26,6 +27,12 @@ AI 需要能访问所引用的文件。Agent-DesignKit 和 Agent-Memory 目前�
 > 使用 Agent-Brain，帮我修复项目中的路线错误，实际验证结果。
 
 AI 会根据具体上下文判断是否需要项目记忆，再读取编程手册，完成后进行适合该改动的验证。需要视觉调整或查证资料时，再读取相应手册。
+
+### 开始学习或继续上次进度
+
+> 读 Agent-Brain 的 agent-learn/SKILL.md，按试错和费曼流程带我学离散数学的握手定理。
+
+能访问 GitHub 的 Codex、Claude Code 等可读取仓库中的文件。网页或移动端助手也可通过明确链接或上传的 Markdown 加载。换 AI 时把课程范围和私有 Agent-Memory 的读取权限一并提供。无法读取私库时粘贴学习接力正文。云端保存另需该连接的写入权限及本次授权。
 
 ## 验证
 

@@ -34,6 +34,29 @@ class DocumentationContractTests(unittest.TestCase):
                 self.assertEqual(len(row.split("|")), 6)
                 self.assertTrue(row.split("|")[4].strip())
 
+    def test_learning_route_has_entry_and_fallback(self):
+        routes = (ROOT / "ROUTES.md").read_text(encoding="utf-8")
+        rows = [line for line in routes.splitlines() if line.startswith("| Agent-Learn |")]
+        self.assertEqual(len(rows), 1)
+        _, _, trigger, entry, fallback, _ = (cell.strip() for cell in rows[0].split("|"))
+        self.assertTrue(trigger)
+        self.assertIn("(agent-learn/SKILL.md)", entry)
+        self.assertIn("读取失败", fallback)
+        self.assertIn("继续", fallback)
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        self.assertIn("(agent-learn/SKILL.md)", readme)
+
+    def test_learning_skill_has_reusable_sections(self):
+        skill = (ROOT / "agent-learn" / "SKILL.md").read_text(encoding="utf-8")
+        self.assertRegex(skill, r"\A---\nname: agent-learn\ndescription: [^\n]+\n---\n")
+        for heading in ("开始学习", "选择学习模式", "训练", "保存与接力"):
+            with self.subTest(heading=heading):
+                self.assertRegex(skill, rf"## {heading}\n\n[^\n#]")
+        for mode in ("预习模式", "看图讲课", "零基础学习", "费曼学习",
+                     "作业辅导", "考前冲刺", "错题复盘", "长期复习"):
+            with self.subTest(mode=mode):
+                self.assertIn(f"| {mode} |", skill)
+
     def test_routing_examples_and_missing_access_are_documented(self):
         check = (ROOT / "CHECK.md").read_text(encoding="utf-8")
         self.assertEqual(len(re.findall(r"^\| [1-8] \|", check, re.MULTILINE)), 8)
