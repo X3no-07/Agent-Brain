@@ -38,7 +38,7 @@ def check_text(text, page):
     assert f"Graph Theory - Page {page}" in text and FORMULA in text, text
 
 
-def verify(workdir, font):
+def verify(workdir, font, compare_ocrmypdf):
     originals = [photo(n, font, workdir) for n in (1, 2)]
     checksums = [hashlib.sha256(p.read_bytes()).digest() for p in originals]
     with Image.open(originals[0]) as a, Image.open(originals[1]) as b:
@@ -81,12 +81,20 @@ def verify(workdir, font):
     info = dict(line.split(":", 1) for line in tool("pdfinfo", result).splitlines() if ":" in line)
     assert int(info["Pages"]) == 2
     assert checksums == [hashlib.sha256(p.read_bytes()).digest() for p in originals]
+    if compare_ocrmypdf:
+        alternative = workdir / "ocrmypdf.pdf"
+        tool("ocrmypdf", "--skip-text", "--optimize", "0", "--output-type", "pdf",
+             "-l", "eng", mixed, alternative)
+        assert tool("pdftotext", "-f", "1", "-l", "1", alternative, "-") == page_one
+        check_text(tool("pdftotext", "-f", "2", "-l", "2", alternative, "-"), 2)
+        print("OCRmyPDF also preserved existing text and recognized the scan.")
     print("Two photos merged in order. Existing text preserved. Scan OCR passed.")
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("font", help="Path to a TrueType font such as DejaVuSans.ttf")
+    parser.add_argument("--compare-ocrmypdf", action="store_true", help="Check the same input with OCRmyPDF")
     args = parser.parse_args()
     with TemporaryDirectory() as directory:
-        verify(Path(directory), ImageFont.truetype(args.font, 48))
+        verify(Path(directory), ImageFont.truetype(args.font, 48), args.compare_ocrmypdf)

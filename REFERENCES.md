@@ -23,6 +23,6 @@
 | [open-spaced-repetition/py-fsrs](https://github.com/open-spaced-repetition/py-fsrs/tree/cb8b14e5157d14e7f8e448be2e5cbb933197ff6c) | `cb8b14e5157d` | MIT | 有多个复习记录时可选 Python 排程。日期计算与通知各需实测 |
 | [Li-Evan/BloomTutor](https://github.com/Li-Evan/BloomTutor/tree/f4b6601fa4e379cdce11ecdcb1ff35d396476d6e) | `f4b6601fa4e3` | MIT | 备选教学工作流。当前对话规则可覆盖试错与费曼流程，暂未引入专用部署 |
 | [tesseract-ocr/tesseract](https://github.com/tesseract-ocr/tesseract/tree/9e26afd2c86f7398dd1eea3259ff12c2c6cd1f21) | `9e26afd2c86f` | Apache-2.0 | 本次用 5.5.0 和 eng 语言包对扫描页生成可搜索文字层。语言包按材料选择 |
-| [ocrmypdf/OCRmyPDF](https://github.com/ocrmypdf/OCRmyPDF/tree/208b91959a73bb11ffd5d3203df507bb8487787a) | `208b91959a73` | MPL-2.0 | 可选的混合 PDF OCR 流程。本环境用已可调用的 Poppler 与 Tesseract 通过同一双页小样，暂不新增安装 |
+| [ocrmypdf/OCRmyPDF](https://github.com/ocrmypdf/OCRmyPDF/tree/208b91959a73bb11ffd5d3203df507bb8487787a) | `208b91959a73` | MPL-2.0 | 本次使用 16.7.0 在同一混合双页样本上通过。用于自动保留可用文字层并只识别扫描页。缺少命令或其依赖时用 Poppler 与 Tesseract 手动逐页处理 |
 
 核对日期为 2026-12-09。PDF 小样还使用 Pillow 13.0.0 合成、ReportLab 4.4.9 生成文字样本及 Poppler 26.05.0 渲染和验证。这些工具仅用于对应功能与示例。
