@@ -16,6 +16,7 @@ AI 需要能访问所引用的文件。Agent-DesignKit 和 Agent-Memory 目前�
 
 - [PLAYBOOK.md](PLAYBOOK.md) 包含从理解任务到交付的执行流程。
 - [ROUTES.md](ROUTES.md) 列出何时读取哪本手册，以及访问失败时的做法。
+- [WORKFLOWS.md](WORKFLOWS.md) 给出修改代码、扫描 PDF、排查故障、研究实验、方案评审和接力的通用流程。
 - [CHECK.md](CHECK.md) 提供可复用的路由验收案例。
 - [TEMPLATE.md](TEMPLATE.md) 是复杂任务的可选记录模板。
 - [REFERENCES.md](REFERENCES.md) 记录参考项目和依赖情况。
