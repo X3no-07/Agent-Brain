@@ -1,31 +1,31 @@
 # Agent-Brain
 
-Plan tasks, select relevant workflows, and track decisions and verification.
+为 AI 助手提供任务判断、能力库选择和验收流程。根据任务需要，按需读取设计、记忆、研究、编程和审查手册。
 
-先读 [操作手册](PLAYBOOK.md)，按需使用 [输出模板](TEMPLATE.md)。用 [验收样例](CHECK.md) 检查结果。[外部参考](REFERENCES.md) 均为可选，未随仓库安装。
+## 使用
 
-## Agent-Brain · 任务规划与调度
+让可以访问这些 GitHub 仓库或本地副本的 AI 执行下面的指令，再说明任务。
 
-建议 Public
+> 请先读取 X3no-07/Agent-Brain 的 PLAYBOOK.md 和 ROUTES.md，按任务需要读取相关能力库。完成任务后说明实际验证结果。
 
-Plan tasks, select relevant workflows, and track decisions and verification.
+如果希望在某个项目的后续会话里自动使用，将这段话加入该项目已有的 `AGENTS.md`。其他助手可通过其支持的项目指令文件，或在对话中直接给出这段话。以助手自身的指令加载方式为准。
 
-Topics
+AI 需要能访问所引用的文件。Agent-DesignKit 和 Agent-Memory 目前是私有仓库，需要相应读取权限。看不到手册时，AI 会说明缺少哪一部分，并依据已有能力继续处理。云端共享记忆和第三方工具需要单独配置，当前仓库提供的是工作规则。
 
-`ai-agents codex task-planning agent-workflows decision-making`
+## 文件
 
-建设指令
+- [PLAYBOOK.md](PLAYBOOK.md) 包含从理解任务到交付的执行流程。
+- [ROUTES.md](ROUTES.md) 列出何时读取哪本手册，以及访问失败时的做法。
+- [CHECK.md](CHECK.md) 提供可复用的路由验收案例。
+- [TEMPLATE.md](TEMPLATE.md) 是复杂任务的可选记录模板。
+- [REFERENCES.md](REFERENCES.md) 记录参考项目和依赖情况。
 
-> 请完善 Agent-Brain。先读现有手册和验收样例。补充单模块、多模块、缺少权限三类路由测试，确保模块不可用时仍有可执行的替代步骤。 参考 REFERENCES.md，核实来源、兼容性和许可证，按需接入。保留已有有效内容。实际演练，报告通过项和不足，先不推送。
+## 示例
 
-日常示例
+> 使用 Agent-Brain，帮我修复项目中的路线错误，实际验证结果。
 
-> 优化一个已有网页的搜索框，保留布局。
+AI 会根据具体上下文判断是否需要项目记忆，再读取编程手册，完成后进行适合该改动的验证。需要视觉调整或查证资料时，再读取相应手册。
 
-## 在自己的项目中使用
+## 验证
 
-在目标项目的 AI 对话里发送以下指令，再附任务内容。
-
-> 先读 `X3no-07/Agent-Brain` 的 `PLAYBOOK.md` 和 `ROUTES.md`，按需读取专项仓库的手册。遵守当前项目规则，说明实际执行和验证过什么。
-
-也可将同样的说明添加到目标项目的 `AGENTS.md`，让支持该文件的工具自动读到。GitHub 访问需要提前配置，私有仓库需要授权。缺少访问权限时，可以给 AI 提供对应 Markdown 文件。外部工具需要另行接入。
+运行 `python3 -m unittest discover -s tests -v` 检查案例、路由清单与项目内链接。测试使用 Python 标准库。自然语言路由还需要按 CHECK.md 对 AI 进行实际演练，当前记录见 [测试记录](tests/RESULTS.md)。
