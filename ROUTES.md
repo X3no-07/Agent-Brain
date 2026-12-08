@@ -9,7 +9,7 @@
 | Agent-Research | 需要外部查证、论文调研、资料对比或检验来源 | [PLAYBOOK.md](https://github.com/X3no-07/Agent-Research/blob/main/PLAYBOOK.md) | 用可用的搜索和原始资料核实，查不到就说明 |
 | Agent-Code | 需要实现、调试、重构、脚本或测试 | [PLAYBOOK.md](https://github.com/X3no-07/Agent-Code/blob/main/PLAYBOOK.md) | 查看项目结构、定位相关代码并运行适当测试 |
 | Agent-Review | 用户要求审查、验收，或结果需要对照需求验证 | [PLAYBOOK.md](https://github.com/X3no-07/Agent-Review/blob/main/PLAYBOOK.md) | 按原需求、实际结果和边界条件逐项检查 |
-| Agent-Learn | 学概念、练题、复盘错题或接续复习 | 本机或用户提供的 `agent-learn/SKILL.md` 与本课程记录 | 按已知材料先问目标与基础，再用短题和反馈推进 |
+| Agent-Learn | 预习、看图讲课、零基础学习、费曼学习、作业辅导、考前冲刺、错题复盘或长期复习 | 本机或用户提供的 `agent-learn/SKILL.md` 与本课程记录 | 按已知材料先问目标与基础，再用短题和反馈推进 |
 
 ## 组合规则
 
