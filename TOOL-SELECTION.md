@@ -1,7 +1,7 @@
 # 工具、Skill 与工作流
 
 1. 先把任务拆成可以验证的环节。查看项目档案、项目自带命令、现有能力库，加载与本次任务匹配的成熟工作流和 Skill。用户指定的 Skill 优先。可能需要 Skill 时，读取私有 [个人 Skill 索引](https://github.com/X3no-07/Agent-Memory/blob/main/skills/INDEX.md)，同时检查项目专属 Skill 和当前环境已安装的 Skill，再按任务选择并读取实际入口及依赖。简单任务按需处理。私库不可读时说明缺口，继续可独立完成的部分。
-2. 检查已经安装或授权的专业工具。项目已有可运行、能通过验收的工具时优先复用。发现缺口时查维护者仓库、[find-skills](https://github.com/vercel-labs/skills/tree/main/skills/find-skills)、GitHub、已连接的插件或 [MCP Registry](https://registry.modelcontextprotocol.io/)。
+2. 检查已经安装或授权的专业工具。可执行本地 Python 时用 [Agent-Runtime](runtime/README.md) 探测工具与版本；检测到命令不等于授权或可用，仍需实际核实。项目已有可运行、能通过验收的工具时优先复用。发现缺口时查维护者仓库、[find-skills](https://github.com/vercel-labs/skills/tree/main/skills/find-skills)、GitHub、已连接的插件或 [MCP Registry](https://registry.modelcontextprotocol.io/)。
 3. 对需要新选的 GitHub 工具，先筛任务适配、数据访问范围、可运行性及许可证，再优先考察 Star 多的候选。核对版本、维护、部署成本和实际输出。记录查到的 Star 与日期。能比较时用同一代表性样本验证候选，明确取舍。
 4. 计算、转换、检索、渲染、浏览器操作与测试优先让合适工具实际执行。AI 负责选工具、设置参数、核对真实输出。没有合适工具时，在已确认范围内补足缺失环节，并把原因和验证办法写进交付。
 5. 保留这个任务确实用到的工作流、工具和 Skill，注明用途、选择原因、结果及必要的版本。参考资料与试过后舍弃的候选分别标记。按 [交付格式](DELIVERY.md) 汇报。

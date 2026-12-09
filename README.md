@@ -18,6 +18,8 @@ AI 需要能访问所引用的文件。Agent-DesignKit 和 Agent-Memory 目前�
 
 ## 文件
 
+- [Agent-Runtime](runtime/README.md) 提供本地工具检测、版本核验、已授权的测试调用与执行日志；连接器环境可按文档降级。
+
 - [PLAYBOOK.md](PLAYBOOK.md) 包含从理解任务到交付的执行流程。
 - [ROUTES.md](ROUTES.md) 列出何时读取哪本手册，以及访问失败时的做法。
 - [MEMORY-PROTOCOL.md](MEMORY-PROTOCOL.md) 说明项目档案读取、任务结束回写和核对。

@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "modules": {
+    "brain": {
+      "repository": "Agent-Brain",
+      "entry": "PLAYBOOK.md",
+      "commit": null,
+      "check": "tests"
+    },
+    "memory": {
+      "repository": "Agent-Memory",
+      "entry": "PLAYBOOK.md",
+      "commit": null,
+      "check": "tests",
+      "private": true
+    },
+    "design": {
+      "repository": "Agent-DesignKit",
+      "entry": "SKILL.md",
+      "commit": null,
+      "private": true
+    },
+    "code": {
+      "repository": "Agent-Code",
+      "entry": "PLAYBOOK.md",
+      "commit": "f5575879923d0e145267ea2d27e7ecc5c7b7ebfc",
+      "check": "examples"
+    },
+    "research": {
+      "repository": "Agent-Research",
+      "entry": "PLAYBOOK.md",
+      "commit": "6e13ac50a0b61fe1ebe85c8f2b36a5fa682cb5cc"
+    },
+    "review": {
+      "repository": "Agent-Review",
+      "entry": "PLAYBOOK.md",
+      "commit": "71875e871f4e74207e9a5a849cd3215b7f343c54"
+    },
+    "learn": {
+      "repository": "Agent-Brain",
+      "entry": "agent-learn/SKILL.md",
+      "commit": null
+    }
+  }
+}
