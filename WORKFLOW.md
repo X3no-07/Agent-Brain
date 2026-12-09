@@ -1,6 +1,6 @@
 # Universal resource discovery workflow
 
-When the user explicitly invokes the Hub with a task:
+When the user explicitly invokes Agent-Brain with a task:
 
 1. **Receive task.** Identify the current objective from the actual request.
 2. **Retrieve relevant memory.** Search only configured, authorized memory sources for relevant facts, project history, preferences or private skills. If none are available, report that and continue.

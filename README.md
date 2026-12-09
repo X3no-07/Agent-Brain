@@ -1,8 +1,8 @@
-# Agent-Hub (Agent-Brain)
+# Agent-Brain
 
 On-demand memory, workflow and tool discovery for AI agents.
 
-Use the Hub to find useful resources for a task without changing the agent's default behavior. It is a documented discovery protocol, not a hosted search engine, model or autonomous scheduler.
+Use Agent-Brain to find useful resources for a task without changing the agent's default behavior. It is a documented discovery protocol, not a hosted search engine, model or autonomous scheduler.
 
 ## Quick start
 

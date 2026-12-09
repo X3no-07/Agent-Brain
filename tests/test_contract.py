@@ -5,7 +5,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 
-class HubDocs(unittest.TestCase):
+class BrainDocs(unittest.TestCase):
     def test_local_links(self):
         for p in ROOT.rglob("*.md"):
             for link in re.findall(r"\]\(([^)]+)\)", p.read_text(encoding="utf-8")):

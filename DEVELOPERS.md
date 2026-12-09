@@ -4,7 +4,7 @@
 
 Create two **private** GitHub repositories under your own account, for example Agent-Memory and Agent-Toolkit. On GitHub, choose Private when creating each repository; check the visibility before adding content. Alternatively use private local folders. Do not fork someone else's personal repository or expose private Git history.
 
-Memory stores project knowledge, preferences, verified experience and personal workflows. Toolkit stores reusable methods, skills, scripts, examples and tool catalogs. Neither is required for the public Hub to work. Use your own access controls and keep credentials outside repository files.
+Memory stores project knowledge, preferences, verified experience and personal workflows. Toolkit stores reusable methods, skills, scripts, examples and tool catalogs. Neither is required for Agent-Brain to work. Use your own access controls and keep credentials outside repository files.
 
 ## 2. Initialize the libraries
 
@@ -16,7 +16,7 @@ The templates are starting points, not mandatory data schemas or globally loaded
 
 ## 3. Configure access privately
 
-Copy [resources.example.json](templates/resources.example.json) to a private local or project configuration outside the public repository. Set the relevant source locators to your own authorized repository or local folder. Supply that configuration to an agent only when invoking the Hub. For GitHub-based agents, enable access to only the necessary repositories. Never commit a real token, private source locator, private profile or local configuration to the public Hub.
+Copy [resources.example.json](templates/resources.example.json) to a private local or project configuration outside the public repository. Set the relevant source locators to your own authorized repository or local folder. Supply that configuration to an agent only when invoking Agent-Brain. For GitHub-based agents, enable access to only the necessary repositories. Never commit a real token, private source locator, private profile or local configuration to the public Agent-Brain repository.
 
 The example JSON is an interchange format, not an automatic integration. An agent can use the same information from a direct instruction instead. If a source cannot be accessed, the agent must report it and use remaining resources. No cross-platform automatic loading is implied.
 
