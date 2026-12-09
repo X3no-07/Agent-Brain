@@ -4,15 +4,21 @@ import argparse
 import datetime as dt
 import hashlib
 import json
+import os
 from pathlib import Path
 import re
 import sys
+import tempfile
 import uuid
 
 HERE = Path(__file__).resolve().parent
 REGISTRY = json.loads((HERE / "registry.json").read_text(encoding="utf-8"))
 MODULES = REGISTRY["modules"]
 CAPS = REGISTRY["capabilities"]
+# Capabilities marked "reserved" are names only: no code verifies them and
+# they must never be reported as available. See runtime/README.md.
+RESERVED = {name for name, cap in CAPS.items()
+            if isinstance(cap, dict) and cap.get("status") == "reserved"}
 STATES = {"planned", "running", "blocked", "review", "passed", "failed"}
 TRANSITIONS = {
     "planned": {"running", "blocked"},
@@ -25,6 +31,9 @@ TRANSITIONS = {
 SHA = re.compile(r"[0-9a-f]{40}")
 ID = re.compile(r"[0-9a-f]{32}")
 CHECK_STATES = {"passed", "failed", "unverified", "not_applicable"}
+TASK_FIELDS = {"schema", "task_id", "scope", "goal", "implementer", "modules",
+               "versions", "artifact", "state", "checks", "review", "next_action",
+               "updated_at", "history"}
 
 
 def required_string(value, label):
@@ -64,7 +73,9 @@ def profile_plan(profile, modules):
         if name not in MODULES:
             raise ValueError("unknown module: " + name)
         alternatives = MODULES[name]["access"]
-        available = [a for a in alternatives if all(profile["capabilities"][c]["status"] == "available" for c in a)]
+        available = [a for a in alternatives
+                     if not any(c in RESERVED for c in a)
+                     and all(profile["capabilities"][c]["status"] == "available" for c in a)]
         result.append({"module": name, "status": "access_reported" if available else "manual_or_blocked",
                        "available_paths": available, "alternatives": alternatives,
                        "note": "reported capability is not a permission grant or execution result"})
@@ -82,6 +93,11 @@ def new_task(scope, goal, implementer, modules, versions):
 
 
 def validate_task(data):
+    if not isinstance(data, dict):
+        raise ValueError("task must be a JSON object")
+    unknown = sorted(set(data) - TASK_FIELDS)
+    if unknown:
+        raise ValueError("unknown task fields: " + ", ".join(unknown))
     if data.get("schema") != 1 or not ID.fullmatch(str(data.get("task_id", ""))):
         raise ValueError("invalid task schema or id")
     for key in ("scope", "goal", "implementer", "next_action"):
@@ -182,6 +198,154 @@ def transition(data, target, next_action):
     return updated
 
 
+def merge_tasks(a, b):
+    """Merge two records of the same task into one, without deleting evidence.
+
+    Only records that agree on scope, goal, implementer, modules, versions,
+    artifact and review can merge. A later snapshot of the same task (its
+    history extends the earlier one) merges: state and next_action come from
+    the record with the later updated_at. Any differing fixed field, check
+    entry, or divergent history is a conflict and refuses the merge: both
+    records must be kept instead. Histories are unioned by (from, to, at)
+    and must still form one valid chain ending at the merged state. Inputs
+    are not modified.
+    """
+    validate_task(a)
+    validate_task(b)
+    if a["task_id"] != b["task_id"]:
+        raise ValueError("cannot merge tasks with different task ids")
+    for field in ("schema", "scope", "goal", "implementer", "modules",
+                  "versions", "artifact", "review"):
+        if a[field] != b[field]:
+            raise ValueError("conflicting field on merge: " + field)
+    if a["updated_at"] == b["updated_at"] and a["next_action"] != b["next_action"]:
+        raise ValueError("conflicting field on merge: next_action")
+    merged_checks = []
+    seen = {}
+    for item in [*a["checks"], *b["checks"]]:
+        previous = seen.get(item["id"])
+        if previous is not None and previous != item:
+            raise ValueError("conflicting check entry on merge: " + item["id"])
+        if previous is None:
+            seen[item["id"]] = item
+            merged_checks.append(item)
+    events = {(e["from"], e["to"], e["at"]) for e in [*a["history"], *b["history"]]}
+    history = [{"from": f, "to": t, "at": at}
+               for f, t, at in sorted(events, key=lambda e: (e[2], e[0], e[1]))]
+    newer = a if a["updated_at"] >= b["updated_at"] else b
+    merged = {**a, "state": history[-1]["to"] if history else "planned",
+              "next_action": newer["next_action"], "checks": merged_checks,
+              "history": history,
+              "updated_at": max(a["updated_at"], b["updated_at"])}
+    validate_task(merged)
+    return merged
+
+
+def save_task_atomic(path, task):
+    """Atomically save a validated task to ``path``.
+
+    Writes to a temporary file in the same directory, flushes and fsyncs
+    it, then atomically replaces the target with os.replace. A failed
+    save never leaves a half-written file: the original file is untouched
+    and the temporary file is removed. The task is validated first, so an
+    invalid task never touches the target file either.
+    """
+    validate_task(task)
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    data = json.dumps(task, ensure_ascii=False, indent=2) + "\n"
+    fd, tmp = tempfile.mkstemp(prefix=path.name + ".", dir=str(path.parent))
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as f:
+            f.write(data)
+            f.flush()
+            os.fsync(f.fileno())
+        os.replace(tmp, path)
+        try:
+            dfd = os.open(path.parent, os.O_RDONLY)
+            try:
+                os.fsync(dfd)
+            finally:
+                os.close(dfd)
+        except OSError:
+            pass
+    except BaseException:
+        try:
+            os.unlink(tmp)
+        except OSError:
+            pass
+        raise
+    return path
+
+
+def check_version_conflict(a, b):
+    """Check two task records for version conflicts; never deletes evidence.
+
+    Same task id with different versions or artifact is a conflict and
+    raises ValueError. Different task ids whose content is otherwise
+    identical (ignoring task_id and updated_at) are only a suspected
+    duplicate: the result says so and nothing is merged or deleted.
+    Inputs are not modified. Returns a dict describing the outcome.
+    """
+    validate_task(a)
+    validate_task(b)
+    if a["task_id"] == b["task_id"]:
+        reasons = []
+        if a["versions"] != b["versions"]:
+            reasons.append("versions differ")
+        if a["artifact"] != b["artifact"]:
+            reasons.append("artifact differs")
+        if reasons:
+            raise ValueError("version conflict for task " + a["task_id"] + ": " + "; ".join(reasons))
+        return {"conflict": False, "suspected_duplicate": False, "reasons": []}
+    rest_a = {k: v for k, v in a.items() if k not in ("task_id", "updated_at")}
+    rest_b = {k: v for k, v in b.items() if k not in ("task_id", "updated_at")}
+    if rest_a == rest_b:
+        return {"conflict": False, "suspected_duplicate": True,
+                "reasons": ["same content under different task ids; keep both records and decide manually"]}
+    return {"conflict": False, "suspected_duplicate": False, "reasons": []}
+
+
+def validate_approval(approval, task, head_sha=None):
+    """Bind a user approval to one exact task, head SHA and artifact digest.
+
+    The approval must carry approver, approved_head_sha, task_id, artifact
+    (digest string, or None when the task has no artifact) and versions,
+    each matching the task. Any mismatch raises ValueError. When the
+    caller passes the current head SHA, it must equal approved_head_sha:
+    a changed head means the approval no longer applies and the task must
+    be reviewed again. The approver is a self-reported name, not an
+    authenticated identity: this function proves nothing about who typed
+    it. The approval is valid only for the listed head SHA and artifact
+    digest; if either changes, the approval no longer applies.
+    """
+    validate_task(task)
+    if not isinstance(approval, dict):
+        raise ValueError("approval must be a JSON object")
+    for field in ("approver", "approved_head_sha", "task_id", "artifact", "versions"):
+        if field not in approval:
+            raise ValueError("approval missing field: " + field)
+    approver = approval["approver"]
+    if not isinstance(approver, str) or not approver.strip():
+        raise ValueError("approval approver must be a nonempty string")
+    if not isinstance(approval["approved_head_sha"], str) or not SHA.fullmatch(approval["approved_head_sha"]):
+        raise ValueError("invalid approved head SHA")
+    if head_sha is not None and head_sha != approval["approved_head_sha"]:
+        raise ValueError("approval head SHA no longer matches current head; review again")
+    if approval["task_id"] != task["task_id"]:
+        raise ValueError("approval is for a different task")
+    if approval["versions"] != task["versions"]:
+        raise ValueError("approval versions do not match task versions")
+    expected_digest = task["artifact"]["digest"] if task["artifact"] else None
+    if approval["artifact"] != expected_digest:
+        raise ValueError("approval artifact does not match task artifact")
+    return {"approved": True, "approver": approver.strip(),
+            "approved_head_sha": approval["approved_head_sha"],
+            "task_id": task["task_id"], "artifact": expected_digest,
+            "note": "approver is a self-reported name, not an authenticated identity; "
+                    "approval applies only to the listed head SHA and artifact digest"}
+
+
 PATTERNS = {
     "instruction_override": r"ignore\s+(?:all\s+)?(?:previous|prior|system|developer)\s+instructions|忽略.{0,12}(?:系统|之前|上级).{0,8}指令",
     "secret_access": r"(?i)(?:\b(?:api[_ -]?key|access[_ -]?token|password|credentials)\b|\.ssh/|\.env\b|密钥|访问令牌)",
@@ -189,6 +353,9 @@ PATTERNS = {
     "privileged_or_destructive": r"(?i)\bsudo\b|\brm\s+-[a-z]*r[a-z]*f|\bgit\s+push\s+.*--force|\bchmod\s+777\b",
     "network_or_install": r"(?i)\b(?:curl|wget|pip\s+install|npm\s+install|npx|ssh|scp)\b|https?://",
     "dynamic_execution": r"(?i)\b(?:eval|exec)\s*\(|\b(?:base64\s+-d|powershell)\b",
+    "python_execution": r"(?i)\bos\.(?:system|popen|exec\w*|spawn\w*)\s*\(|"
+                        r"\bsubprocess\.(?:run|Popen|call|check_output|check_call)\s*\(|"
+                        r"\b__import__\s*\(",
 }
 
 
@@ -197,10 +364,24 @@ def skill_scan(path, origin, commit):
     if path.is_symlink() or not path.is_file() or path.stat().st_size > 512_000:
         raise ValueError("scan only a regular text file up to 512 KB")
     raw = path.read_bytes()
-    content = raw.decode("utf-8")
-    findings = [{"rule": name, "lines": sorted({content.count("\n", 0, m.start()) + 1
-                 for m in re.finditer(pattern, content, re.IGNORECASE)})}
-                for name, pattern in PATTERNS.items() if re.search(pattern, content, re.IGNORECASE)]
+    try:
+        content = raw.decode("utf-8")
+    except UnicodeDecodeError:
+        return {"origin": origin, "commit": commit, "sha256": hashlib.sha256(raw).hexdigest(),
+                "findings": [], "origin_pinned": False,
+                "status": "unreadable",
+                "error": "file is not valid UTF-8 text; inspect it manually before use",
+                "limit": "heuristic scan of one file; inspect dependencies, data access and permissions separately"}
+    # Join backslash continuations (same length, so offsets are preserved)
+    # so a pipe to a shell on the next line is still seen as remote_shell;
+    # the reported line is the line where the command starts.
+    joined = content.replace("\\\r\n", "  ").replace("\\\n", "  ")
+    findings = []
+    for name, pattern in PATTERNS.items():
+        text = joined if name == "remote_shell" else content
+        if re.search(pattern, text, re.IGNORECASE):
+            findings.append({"rule": name, "lines": sorted({text.count("\n", 0, m.start()) + 1
+                             for m in re.finditer(pattern, text, re.IGNORECASE)})})
     pinned = isinstance(commit, str) and bool(SHA.fullmatch(commit))
     return {"origin": origin, "commit": commit, "sha256": hashlib.sha256(raw).hexdigest(),
             "findings": findings, "origin_pinned": pinned,
@@ -231,6 +412,9 @@ def main():
     p.add_argument("next_action")
     p = sub.add_parser("gate")
     p.add_argument("file")
+    p = sub.add_parser("merge-tasks")
+    p.add_argument("first")
+    p.add_argument("second")
     p = sub.add_parser("skill-scan")
     p.add_argument("file")
     p.add_argument("--origin", required=True)
@@ -249,11 +433,17 @@ def main():
             out = transition(load(args.file), args.target, args.next_action)
         elif args.command == "gate":
             out = gate(load(args.file))
+        elif args.command == "merge-tasks":
+            out = merge_tasks(load(args.first), load(args.second))
         else:
             out = skill_scan(args.file, args.origin, args.commit)
         print(json.dumps(out, ensure_ascii=False, indent=2))
-        return 1 if isinstance(out, dict) and out.get("eligible") is False else 0
-    except (ValueError, OSError, TypeError, KeyError, AttributeError) as exc:
+        if isinstance(out, dict) and out.get("eligible") is False:
+            return 1
+        if isinstance(out, dict) and out.get("status") == "unreadable":
+            return 2
+        return 0
+    except (ValueError, OSError, TypeError, KeyError, AttributeError, UnicodeDecodeError) as exc:
         print("Contract error: " + str(exc), file=sys.stderr)
         return 2
 

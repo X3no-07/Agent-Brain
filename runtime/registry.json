@@ -34,6 +34,7 @@
       "repository": "Agent-DesignKit",
       "entry": "SKILL.md",
       "commit": null,
+      "check": "tests",
       "private": true,
       "access": [
         [
@@ -62,6 +63,7 @@
       "repository": "Agent-Research",
       "entry": "PLAYBOOK.md",
       "commit": "6e13ac50a0b61fe1ebe85c8f2b36a5fa682cb5cc",
+      "check": "tests",
       "access": [
         [
           "local_files"
@@ -75,6 +77,7 @@
       "repository": "Agent-Review",
       "entry": "PLAYBOOK.md",
       "commit": "71875e871f4e74207e9a5a849cd3215b7f343c54",
+      "check": "tests",
       "access": [
         [
           "local_files"
@@ -99,15 +102,15 @@
     }
   },
   "capabilities": {
-    "local_files": "实际读取本地目标文件",
-    "local_python": "实际运行 Python",
-    "git": "实际运行 Git",
-    "github_read": "实际读取目标仓库",
-    "github_write": "确认目标仓库写权限，另需用户授权",
-    "web": "实际检索或读取来源",
-    "browser": "实际运行浏览器",
-    "image": "实际使用图像工具",
-    "independent_review": "具备单独执行者且可提供证据"
+    "local_files": {"description": "实际读取本地目标文件", "status": "active"},
+    "local_python": {"description": "实际运行 Python", "status": "reserved"},
+    "git": {"description": "实际运行 Git", "status": "reserved"},
+    "github_read": {"description": "实际读取目标仓库", "status": "active"},
+    "github_write": {"description": "确认目标仓库写权限，另需用户授权", "status": "reserved"},
+    "web": {"description": "实际检索或读取来源", "status": "reserved"},
+    "browser": {"description": "实际运行浏览器", "status": "reserved"},
+    "image": {"description": "实际使用图像工具", "status": "reserved"},
+    "independent_review": {"description": "具备单独执行者且可提供证据", "status": "reserved"}
   },
   "platforms": {
     "chatgpt": "检查连接器、当前对话工具和是否有可执行环境",

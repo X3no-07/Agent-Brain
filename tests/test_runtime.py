@@ -59,5 +59,25 @@ class RuntimeTests(unittest.TestCase):
         self.assertEqual(len(events), 6)
         self.assertEqual({e["state"] for e in events}, {"planned", "running", "passed", "failed"})
 
+    def test_plan_exit_code_reflects_readiness(self):
+        self.assertEqual(rt.main(["--root", str(self.root), "plan", "code"]), 1)
+        with patch.object(rt, "inspect_module",
+                          return_value={"module": "code", "status": "ready"}):
+            self.assertEqual(rt.main(["--root", str(self.root), "plan", "code"]), 0)
+
     def test_connector_not_inferred(self):
         self.assertEqual(rt.capabilities()["github_connector"]["status"], "unknown")
+
+    def test_log_event_has_unique_traceable_id(self):
+        import re
+        first = rt.log_event(self.logs, "task-one", "code", "planned")
+        second = rt.log_event(self.logs, "task-one", "code", "running")
+        self.assertRegex(first["event_id"], r"^[0-9a-f]{32}$")
+        self.assertRegex(second["event_id"], r"^[0-9a-f]{32}$")
+        self.assertNotEqual(first["event_id"], second["event_id"])
+        # The file name is the event id, so each event is traceable on disk.
+        for event in (first, second):
+            path = self.logs / (event["event_id"] + ".json")
+            self.assertTrue(path.is_file())
+            self.assertEqual(json.loads(path.read_text())["event_id"], event["event_id"])
+        self.assertEqual(len(list(self.logs.glob("*.json"))), 2)

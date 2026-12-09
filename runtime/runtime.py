@@ -91,10 +91,12 @@ def log_event(folder, task_id, module, state, **details):
         raise ValueError("invalid state")
     folder = Path(folder).expanduser()
     folder.mkdir(mode=0o700, parents=True, exist_ok=True)
-    event = {"task_id": task_id, "module": module, "state": state,
+    event_id = uuid.uuid4().hex
+    event = {"event_id": event_id, "task_id": task_id, "module": module, "state": state,
              "at": dt.datetime.now(dt.timezone.utc).isoformat(), **details}
     # One file per event, no raw prompts, environment variables or process output.
-    path = folder / (uuid.uuid4().hex + ".json")
+    # The file name is the event id, so every event is uniquely traceable.
+    path = folder / (event_id + ".json")
     with os.fdopen(os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600),
                    "w", encoding="utf-8") as f:
         json.dump(event, f, ensure_ascii=False)
@@ -154,7 +156,11 @@ def main(argv=None):
             result = run_check(args.module, args.root, lock, args.log_dir,
                                args.approve_local_execution)
         print(json.dumps(result, ensure_ascii=False, indent=2))
-        return 1 if result.get("state") in {"failed", "blocked"} else 0
+        if result.get("state") in {"failed", "blocked"}:
+            return 1
+        if args.command == "plan" and any(m.get("status") != "ready" for m in result["modules"]):
+            return 1
+        return 0
     except (ValueError, OSError) as exc:
         print("Runtime error: " + str(exc), file=sys.stderr)
         return 2

@@ -12,6 +12,26 @@
 4. 用户批准：用普通语言说明实现效果、已通过项、风险、未验证项、是否建议合并。提供实际 PR 链接和待合并的完整 head SHA。用户明确批准所列版本后，才可在权限允许时合并；批准后如 head 或重要依赖发生变化，重新核验并再次确认。不要自动绕过分支保护或在未获授权时发布。
 5. 合并与回写：核对各 PR 最新 head、CI、审查与合并顺序；必要时逐仓库核对实际结果。部分失败时停止依赖操作并报告，不宣称全量成功。记录最终合并结果和剩余事项，按已授权的记忆协议回写。多仓库合并不是原子操作。
 
+## 本次六库 PR 的合并顺序（2026-12-09，六个 PR #1）
+
+1. 先合 Agent-Brain PR #1（`feat/agent-runtime`）。Agent-Review 的 `INDEPENDENT.md` 已改用 Brain head 的固定 SHA 链接（`blob/311690642a6034fe24617f5cbbd1e15871f27115/...`），不依赖 `feat/agent-runtime` 分支存在，Brain 合并删分支后这两条链接仍然有效，无需再改。
+2. 再合 Agent-Code、Agent-Research、Agent-Review、Agent-DesignKit、Agent-Memory 的 PR #1，这五者之间没有合并顺序依赖，任意顺序均可。
+3. Code、Research、Review 三库合完后，立即把 Brain `runtime/registry.json` 里 code、research、review 三处 pin 更新为各库合并后的 main SHA，并重跑 `python3 -B runtime/check_public_pins.py` 复核。**pin 现在不要动**：三处 pin 目前等于三库合并前的 main SHA，提前改成 PR head SHA 是错的（head 还在功能分支上，未进 main）；只有三库合并后，新的 main SHA 才是正确的 pin 值。
+4. 合并后复核：抓取 Review `INDEPENDENT.md` 里的两个 SHA 链接，应返回 200；`git ls-remote` 取三库 main SHA，与更新后的 registry pin 逐项比对，应完全一致。
+
+## 已验证版本 pin 更新机制（2026-12-09）
+
+- pin 固定的是经过验证的版本，不是最新版本。`registry.json` 里的 pin 一经写入就指向一个确定的 commit，更新 pin 的唯一触发条件是：依赖库的新版本已合并进 main，且该 main 的 CI 已通过。CI 没通过、只在功能分支上、还没合并的版本，一律不 pin。
+- 禁止事项：禁止把 pin 指到未合并的功能分支 head；禁止不经验证就跟随 main 的最新提交；禁止只为“追新”而更新 pin。
+- 措辞纠正：pin 指向旧 main 不是“过期失效”——旧 pin 仍有效、仍可达、仍可复核，只是“尚未更新到新验证版本”。要不要更新，由验证结果决定，不由新旧决定。第一轮审查报告里“pin 过期”的说法按此纠正。
+- 更新步骤（依赖库合并进 main 且其 CI 通过后）：
+  1. `git ls-remote https://github.com/X3no-07/<依赖库>.git refs/heads/main` 取新 main SHA；
+  2. 改 `runtime/registry.json` 里对应模块的 `commit`；
+  3. 跑 `python3 -B runtime/check_public_pins.py`，三个公开 pin 都应 reachable；
+  4. 跑 `python3 -B -m unittest discover -s tests -v`，全过；
+  5. 在提交说明里写清旧 pin、新 pin、验证通过的 CI run。
+- 更新 pin 本身也是一次改动，改完要重新审查受影响项；批准的 head 变化后原批准失效（绑定关系见 Agent-Review 的独立审查协议）。
+
 若平台支持单独执行者，可以在权限与预算允许时使用；否则交付下方指令让用户发送给另一个 AI。若只有同一个 AI，则执行深度自查，明确未取得独立审查，不伪造通过。
 
 ## 给用户的可复制审查指令
