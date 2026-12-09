@@ -16,6 +16,12 @@ MODULES = {
 
 
 class DocumentationContractTests(unittest.TestCase):
+    def test_personal_skill_index_and_approval_rule_are_routed(self):
+        tool_selection = (ROOT / "TOOL-SELECTION.md").read_text(encoding="utf-8")
+        self.assertIn("Agent-Memory/blob/main/skills/INDEX.md", tool_selection)
+        self.assertIn("先问用户是否保存", tool_selection)
+        self.assertIn("用户当次已明确要求创建或保存时直接执行", tool_selection)
+
     def test_local_markdown_links_resolve(self):
         for source in ROOT.rglob("*.md"):
             text = source.read_text(encoding="utf-8")

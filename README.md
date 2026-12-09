@@ -14,6 +14,8 @@
 
 AI 需要能访问所引用的文件。Agent-DesignKit 和 Agent-Memory 目前是私有仓库，需要相应读取权限。Agent-Memory 已在私有仓库中设置共享记录，每个助手需单独具备所需权限。看不到手册或记录时，AI 会说明缺少哪一部分，并依据已有能力继续处理。第三方工具需要单独配置。
 
+个人 Skill 的位置由私有 [Agent-Memory Skill 索引](https://github.com/X3no-07/Agent-Memory/blob/main/skills/INDEX.md)登记。需要 Skill 的任务从索引查找并读取实际文件。用户明确要求保存的 Skill 放入 Agent-Memory，AI 新发现的可复用流程先询问是否保存。
+
 ## 文件
 
 - [PLAYBOOK.md](PLAYBOOK.md) 包含从理解任务到交付的执行流程。
