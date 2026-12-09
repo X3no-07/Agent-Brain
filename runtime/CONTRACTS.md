@@ -29,7 +29,7 @@ transition 输出新 JSON，不修改输入；核对后用 `save_task_atomic` �
 
 独立审查者先读取原需求、验收条件和实际版本，尽量不先看实现者结论。用实际运行证据填 review: mode=independent、reviewer、verdict、task_id、versions、artifact（与任务一致）、covered_checks、evidence。不同执行者是必要条件，不仅改名字；同一执行者复查只能标 self。gate 阻止未验证版本、未通过的必需检查、缺独立审查、版本或产物不一致、存在已知失败或覆盖不足的 passed 转换。它只校验提交的数据，不证明执行者身份或测试真伪。不具备独立执行者时保留 review/blocked，不假称独立审查。默认不自动合并或推送。
 
-用户批准用 `validate_approval` 绑定到任务、批准的 head SHA 与产物摘要：批准须含 approver、approved_head_sha、task_id、artifact 摘要、versions 五项，逐项与任务比对，任一不符即拒绝。approver 只是自填名字，不是身份认证，绝不能把它当成“谁批准的”证据；批准只对所列的精确 head SHA 与产物摘要有效，head 或产物一变批准即失效，须重新审查。
+用户批准用 `validate_approval` 绑定到任务、批准的 head SHA 与产物摘要：批准须含 approver、approved_head_sha、task_id、artifact 摘要、versions 五项，逐项与任务比对，任一不符即拒绝。调用时必须传入实际当前 head SHA；不传 head_sha（或传入非法 SHA）时校验不完整，直接拒绝，绝不能视为已完成合并授权检查。approver 只是自填名字，不是身份认证，绝不能把它当成“谁批准的”证据；这里的程序字段校验也不是真实身份认证。批准只对所列的精确 head SHA 与产物摘要有效，head 或产物一变批准即失效，须重新审查。
 
 ## 外部 Skill
 

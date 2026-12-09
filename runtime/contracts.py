@@ -309,17 +309,20 @@ def check_version_conflict(a, b):
 def validate_approval(approval, task, head_sha=None):
     """Bind a user approval to one exact task, head SHA and artifact digest.
 
-    The approval must carry approver, approved_head_sha, task_id, artifact
-    (digest string, or None when the task has no artifact) and versions,
-    each matching the task. Any mismatch raises ValueError. When the
-    caller passes the current head SHA, it must equal approved_head_sha:
-    a changed head means the approval no longer applies and the task must
-    be reviewed again. The approver is a self-reported name, not an
+    The caller must pass the actual current head SHA: the check is only
+    complete when head_sha is given and equals approved_head_sha. Omitting
+    head_sha (or passing None or a malformed SHA) raises ValueError and
+    must never be treated as a completed merge authorization check. A
+    changed head means the approval no longer applies and the task must be
+    reviewed again. The approver is a self-reported name, not an
     authenticated identity: this function proves nothing about who typed
-    it. The approval is valid only for the listed head SHA and artifact
-    digest; if either changes, the approval no longer applies.
+    it, and field validation here is not identity authentication. The
+    approval is valid only for the listed head SHA and artifact digest; if
+    either changes, the approval no longer applies.
     """
     validate_task(task)
+    if not isinstance(head_sha, str) or not SHA.fullmatch(head_sha):
+        raise ValueError("approval check requires the current head SHA; pass head_sha")
     if not isinstance(approval, dict):
         raise ValueError("approval must be a JSON object")
     for field in ("approver", "approved_head_sha", "task_id", "artifact", "versions"):
@@ -330,7 +333,7 @@ def validate_approval(approval, task, head_sha=None):
         raise ValueError("approval approver must be a nonempty string")
     if not isinstance(approval["approved_head_sha"], str) or not SHA.fullmatch(approval["approved_head_sha"]):
         raise ValueError("invalid approved head SHA")
-    if head_sha is not None and head_sha != approval["approved_head_sha"]:
+    if head_sha != approval["approved_head_sha"]:
         raise ValueError("approval head SHA no longer matches current head; review again")
     if approval["task_id"] != task["task_id"]:
         raise ValueError("approval is for a different task")

@@ -200,40 +200,56 @@ class ContractsTests(unittest.TestCase):
         bad = copy.deepcopy(good)
         bad["approved_head_sha"] = "main"
         with self.assertRaises(ValueError):
-            c.validate_approval(bad, t)
+            c.validate_approval(bad, t, head_sha="e" * 40)
         # Artifact digest does not match the task artifact.
         bad = copy.deepcopy(good)
         bad["artifact"] = "d" * 40
         with self.assertRaises(ValueError):
-            c.validate_approval(bad, t)
+            c.validate_approval(bad, t, head_sha="e" * 40)
         # Versions do not match the task versions.
         bad = copy.deepcopy(good)
         bad["versions"] = {"code": "b" * 40}
         with self.assertRaises(ValueError):
-            c.validate_approval(bad, t)
+            c.validate_approval(bad, t, head_sha="e" * 40)
         # Approval is for a different task.
         bad = copy.deepcopy(good)
         bad["task_id"] = "0" * 32
         with self.assertRaises(ValueError):
-            c.validate_approval(bad, t)
+            c.validate_approval(bad, t, head_sha="e" * 40)
         # Missing field, and empty approver name.
         bad = copy.deepcopy(good)
         del bad["versions"]
         with self.assertRaises(ValueError):
-            c.validate_approval(bad, t)
+            c.validate_approval(bad, t, head_sha="e" * 40)
         bad = copy.deepcopy(good)
         bad["approver"] = "  "
         with self.assertRaises(ValueError):
-            c.validate_approval(bad, t)
+            c.validate_approval(bad, t, head_sha="e" * 40)
         # Task without an artifact: approval artifact must be None.
         plain = self.task()
         plain_approval = {"approver": "owner", "approved_head_sha": "e" * 40,
                           "task_id": plain["task_id"], "artifact": None,
                           "versions": plain["versions"].copy()}
-        self.assertTrue(c.validate_approval(plain_approval, plain)["approved"])
+        self.assertTrue(c.validate_approval(plain_approval, plain, head_sha="e" * 40)["approved"])
         plain_approval["artifact"] = "c" * 40
         with self.assertRaises(ValueError):
-            c.validate_approval(plain_approval, plain)
+            c.validate_approval(plain_approval, plain, head_sha="e" * 40)
+
+    def test_validate_approval_requires_current_head_sha(self):
+        t = self.task()
+        t["artifact"] = {"kind": "git_commit", "digest": "c" * 40, "target": "example/project"}
+        good = self.approval(t)
+        # Omitting the current head SHA is not a completed merge
+        # authorization check: the approval must be bound to the actual
+        # head that is about to be merged.
+        with self.assertRaises(ValueError):
+            c.validate_approval(good, t)
+        with self.assertRaises(ValueError):
+            c.validate_approval(good, t, head_sha=None)
+        with self.assertRaises(ValueError):
+            c.validate_approval(good, t, head_sha="main")
+        # Passing the actual current head SHA completes the check.
+        self.assertTrue(c.validate_approval(good, t, head_sha="e" * 40)["approved"])
 
     def test_reserved_capabilities_never_reported_available(self):
         p = {"schema": 1, "platform": "chatgpt", "capabilities": {}}
