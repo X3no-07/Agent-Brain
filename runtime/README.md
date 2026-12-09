@@ -28,7 +28,7 @@ run-check 只运行登记的 unittest 测试入口（Brain、Memory、Code），
 
 ## 验收
 
-在 Agent-Brain 根目录运行 `python3 -m unittest discover -s tests -v`。Runtime 的自动测试覆盖锁格式、缺失模块、版本与脏工作区判定、审批阻断及测试退出码传播。真实多平台连接器、私有库访问与独立 AI 调度不在 v0.1 自动化范围内。
+在 Agent-Brain 根目录运行 `python3 -m unittest discover -s tests -v`。Runtime 的自动测试覆盖锁格式、缺失模块、版本与脏工作区判定、审批阻断及测试退出码传播。真实多平台连接器、私有库访问与独立 AI 调度不在当前版本自动化范围内。
 
 ## 可移植协议
 

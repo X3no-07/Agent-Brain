@@ -74,7 +74,7 @@ def profile_plan(profile, modules):
 def new_task(scope, goal, implementer, modules, versions):
     data = {"schema": 1, "task_id": uuid.uuid4().hex, "scope": scope,
             "goal": goal, "implementer": implementer, "modules": modules,
-            "versions": versions, "state": "planned", "checks": [],
+            "versions": versions, "artifact": None, "state": "planned", "checks": [],
             "review": None, "next_action": "confirm scope and available tools",
             "updated_at": now(), "history": []}
     validate_task(data)
@@ -95,6 +95,14 @@ def validate_task(data):
     for value in versions.values():
         if value is not None and (not isinstance(value, str) or not SHA.fullmatch(value)):
             raise ValueError("invalid version")
+    artifact = data.get("artifact")
+    if artifact is not None:
+        if not isinstance(artifact, dict) or artifact.get("kind") not in {"git_commit", "sha256"}:
+            raise ValueError("invalid artifact kind")
+        pattern = r"[0-9a-f]{40}" if artifact["kind"] == "git_commit" else r"[0-9a-f]{64}"
+        if not isinstance(artifact.get("digest"), str) or not re.fullmatch(pattern, artifact["digest"]):
+            raise ValueError("invalid artifact digest")
+        required_string(artifact.get("target"), "artifact target")
     if data.get("state") not in STATES:
         raise ValueError("invalid state")
     if not isinstance(data.get("checks"), list):
@@ -129,12 +137,14 @@ def gate(data):
     reasons = []
     if data["state"] not in {"review", "passed"}:
         reasons.append("task is not at review stage")
+    if data.get("artifact") is None:
+        reasons.append("artifact identity missing")
     if any(v is None for v in data["versions"].values()):
         reasons.append("module version unverified")
     required = [c for c in data["checks"] if c["required"]]
     if not required:
         reasons.append("no required acceptance checks")
-    if any(c["status"] != "passed" for c in required):
+    if any(c["status"] != "passed" for c in required) or any(c["status"] == "failed" for c in data["checks"]):
         reasons.append("required check failed or unverified")
     review = data.get("review")
     if not isinstance(review, dict) or review.get("mode") != "independent":
@@ -145,6 +155,8 @@ def gate(data):
             reasons.append("reviewer must differ from implementer")
         if review.get("verdict") != "passed":
             reasons.append("review verdict not passed")
+        if review.get("artifact") != data.get("artifact"):
+            reasons.append("review is for a different artifact")
         if review.get("task_id") != data["task_id"] or review.get("versions") != data["versions"]:
             reasons.append("review is for a different task or version")
         if not isinstance(review.get("evidence"), str) or not review["evidence"].strip():

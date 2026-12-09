@@ -27,14 +27,18 @@ class ContractsTests(unittest.TestCase):
             c.transition(t, "passed", "done")
         t = c.transition(t, "running", "implement")
         t = c.transition(t, "review", "review")
+        t["artifact"] = {"kind": "git_commit", "digest": "c"*40, "target": "example/project"}
         t["checks"] = [{"id": "case1", "required": True, "status": "passed", "evidence": "exit 0"}]
         self.assertFalse(c.gate(t)["eligible"])
         t["review"] = {"mode": "independent", "reviewer": "developer", "verdict": "passed",
                        "task_id": t["task_id"], "versions": t["versions"].copy(),
-                       "evidence": "separate review", "covered_checks": ["case1"]}
+                       "evidence": "separate review", "covered_checks": ["case1"], "artifact": t["artifact"].copy()}
         self.assertFalse(c.gate(t)["eligible"])
         t["review"]["reviewer"] = "reviewer"
         self.assertTrue(c.gate(t)["eligible"])
+        t["artifact"]["digest"] = "d"*40
+        self.assertFalse(c.gate(t)["eligible"])
+        t["artifact"]["digest"] = "c"*40
         t["checks"][0]["status"] = "unverified"
         self.assertFalse(c.gate(t)["eligible"])
         t["checks"][0]["status"] = "passed"

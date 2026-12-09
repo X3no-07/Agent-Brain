@@ -22,11 +22,11 @@ python3 runtime/contracts.py transition /path/to/task.json running "开始实现
 python3 runtime/contracts.py gate /path/to/task.json
 ```
 
-transition 输出新 JSON，不修改输入；核对后原子替换本地记录。版本最初为 null，按实际读取填入。状态 planned → running → review → passed；失败或阻塞按允许转换记录。checks 包含 id、required、status（passed/failed/unverified/not_applicable）、evidence。必需项不允许用 not_applicable 代替通过；先确认验收条件。next_action、history 与版本供下个助手接力。明确未执行的步骤不能写 passed。仅连接器环境可直接遵守同一字段格式，不能声称跑过校验器。
+transition 输出新 JSON，不修改输入；核对后原子替换本地记录。版本最初为 null，按实际读取填入。artifact 初始为 null，审查前填 kind（git_commit 或 sha256）、digest（完整 SHA）和 target（产物标识）；改动产物后必须重新审查。状态 planned → running → review → passed；失败或阻塞按允许转换记录。checks 包含 id、required、status（passed/failed/unverified/not_applicable）、evidence。必需项不允许用 not_applicable 代替通过；先确认验收条件。next_action、history 与版本供下个助手接力。明确未执行的步骤不能写 passed。仅连接器环境可直接遵守同一字段格式，不能声称跑过校验器。
 
 ## 独立审查
 
-独立审查者先读取原需求、验收条件和实际版本，尽量不先看实现者结论。用实际运行证据填 review: mode=independent、reviewer、verdict、task_id、versions、covered_checks、evidence。不同执行者是必要条件，不仅改名字；同一执行者复查只能标 self。gate 阻止未验证版本、未通过的必需检查、缺独立审查、版本不一致或覆盖不足的 passed 转换。它只校验提交的数据，不证明执行者身份或测试真伪。不具备独立执行者时保留 review/blocked，不假称独立审查。默认不自动合并或推送。
+独立审查者先读取原需求、验收条件和实际版本，尽量不先看实现者结论。用实际运行证据填 review: mode=independent、reviewer、verdict、task_id、versions、artifact（与任务一致）、covered_checks、evidence。不同执行者是必要条件，不仅改名字；同一执行者复查只能标 self。gate 阻止未验证版本、未通过的必需检查、缺独立审查、版本或产物不一致、存在已知失败或覆盖不足的 passed 转换。它只校验提交的数据，不证明执行者身份或测试真伪。不具备独立执行者时保留 review/blocked，不假称独立审查。默认不自动合并或推送。
 
 ## 外部 Skill
 
