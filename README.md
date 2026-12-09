@@ -18,11 +18,14 @@ AI 需要能访问所引用的文件。Agent-DesignKit 和 Agent-Memory 目前�
 
 ## 文件
 
+- [Agent-Runtime](runtime/README.md) 提供本地工具检测、版本核验、已授权的测试调用与执行日志；连接器环境可按文档降级。
+
 - [PLAYBOOK.md](PLAYBOOK.md) 包含从理解任务到交付的执行流程。
 - [ROUTES.md](ROUTES.md) 列出何时读取哪本手册，以及访问失败时的做法。
 - [MEMORY-PROTOCOL.md](MEMORY-PROTOCOL.md) 说明项目档案读取、任务结束回写和核对。
 - [TOOL-SELECTION.md](TOOL-SELECTION.md) 规定成熟工具、Skill 和工作流的选择。
 - [DELIVERY.md](DELIVERY.md) 规定验收和交付报告。
+- [双 AI 独立审查工作流](workflows/independent-review.md) 自动生成给另一 AI 的审查指令，并在用户批准后合并。
 - [WORKFLOWS.md](WORKFLOWS.md) 给出修改代码、扫描 PDF、排查故障、研究实验、方案评审和接力的通用流程。
 - [Agent-Learn](agent-learn/SKILL.md) 提供试错、费曼复述、独立变式与课后回测。
 - [CHECK.md](CHECK.md) 提供可复用的路由验收案例。
