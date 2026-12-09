@@ -34,6 +34,18 @@ class DocumentationContractTests(unittest.TestCase):
                 self.assertEqual(len(row.split("|")), 6)
                 self.assertTrue(row.split("|")[4].strip())
 
+    def test_project_entry_points_connect_the_workflow(self):
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        playbook = (ROOT / "PLAYBOOK.md").read_text(encoding="utf-8")
+        for filename in ("MEMORY-PROTOCOL.md", "TOOL-SELECTION.md", "DELIVERY.md"):
+            with self.subTest(filename=filename):
+                self.assertIn(f"({filename})", readme)
+                self.assertIn(f"({filename})", playbook)
+        protocol = (ROOT / "MEMORY-PROTOCOL.md").read_text(encoding="utf-8")
+        self.assertIn("Agent-Memory/blob/main/PROJECTS.md", protocol)
+        self.assertIn("重新读取 `main`", protocol)
+        self.assertLess(playbook.index("确认需求"), playbook.index("分项实施并复测"))
+
     def test_learning_route_has_entry_and_fallback(self):
         routes = (ROOT / "ROUTES.md").read_text(encoding="utf-8")
         rows = [line for line in routes.splitlines() if line.startswith("| Agent-Learn |")]

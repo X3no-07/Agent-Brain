@@ -6,7 +6,9 @@
 
 让可以访问这些 GitHub 仓库或本地副本的 AI 执行下面的指令，再说明任务。
 
-> 请先读取 X3no-07/Agent-Brain 的 PLAYBOOK.md 和 ROUTES.md，按任务需要读取相关能力库。完成任务后说明实际验证结果。
+> 读取 X3no-07/Agent-Brain。
+
+助手先读 [PLAYBOOK.md](PLAYBOOK.md) 和 [ROUTES.md](ROUTES.md)。有具体项目任务时，从私有项目索引识别项目、读取档案和相关记忆，再按任务选择专业流程。如果只是加载规则，确认已加载并等待任务。直接在同一句话里加上任务也可以。
 
 如果希望在某个项目的后续会话里自动使用，将这段话加入该项目已有的 `AGENTS.md`。其他助手可通过其支持的项目指令文件，或在对话中直接给出这段话。以助手自身的指令加载方式为准。
 
@@ -16,6 +18,9 @@ AI 需要能访问所引用的文件。Agent-DesignKit 和 Agent-Memory 目前�
 
 - [PLAYBOOK.md](PLAYBOOK.md) 包含从理解任务到交付的执行流程。
 - [ROUTES.md](ROUTES.md) 列出何时读取哪本手册，以及访问失败时的做法。
+- [MEMORY-PROTOCOL.md](MEMORY-PROTOCOL.md) 说明项目档案读取、任务结束回写和核对。
+- [TOOL-SELECTION.md](TOOL-SELECTION.md) 规定成熟工具、Skill 和工作流的选择。
+- [DELIVERY.md](DELIVERY.md) 规定验收和交付报告。
 - [WORKFLOWS.md](WORKFLOWS.md) 给出修改代码、扫描 PDF、排查故障、研究实验、方案评审和接力的通用流程。
 - [Agent-Learn](agent-learn/SKILL.md) 提供试错、费曼复述、独立变式与课后回测。
 - [CHECK.md](CHECK.md) 提供可复用的路由验收案例。
@@ -32,7 +37,7 @@ AI 会根据具体上下文判断是否需要项目记忆，再读取编程手�
 
 > 读 Agent-Brain 的 agent-learn/SKILL.md，按试错和费曼流程带我学离散数学的握手定理。
 
-能访问 GitHub 的 Codex、Claude Code 等可读取仓库中的文件。网页或移动端助手也可通过明确链接或上传的 Markdown 加载。换 AI 时把课程范围和私有 Agent-Memory 的读取权限一并提供。无法读取私库时粘贴学习接力正文。云端保存另需该连接的写入权限及本次授权。
+能访问 GitHub 的 Codex、Claude Code 等可读取仓库中的文件。网页或移动端助手也可通过明确链接或上传的 Markdown 加载。换 AI 时把课程范围和私有 Agent-Memory 的读取权限一并提供。无法读取私库时粘贴学习接力正文。云端保存需要该连接的写入权限，并沿用用户对项目记忆维护的授权和当次约束。
 
 ## 验证
 

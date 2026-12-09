@@ -66,3 +66,7 @@
 ```bash
 python3 tests/verify_pdf_sample.py /usr/share/fonts/truetype/dejavu/DejaVuSans.ttf
 ```
+
+## 项目档案接入
+
+2026-12-09，Python 3.12。Brain 8 项、Memory 15 项、Code 5 项通过。检查覆盖入口及协议链接、九项私有项目索引的档案结构、项目回归清单可读及原记忆作用域。独立样例与业务实际运行分别记录。
