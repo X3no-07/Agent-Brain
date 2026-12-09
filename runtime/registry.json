@@ -5,41 +5,114 @@
       "repository": "Agent-Brain",
       "entry": "PLAYBOOK.md",
       "commit": null,
-      "check": "tests"
+      "check": "tests",
+      "access": [
+        [
+          "local_files"
+        ],
+        [
+          "github_read"
+        ]
+      ]
     },
     "memory": {
       "repository": "Agent-Memory",
       "entry": "PLAYBOOK.md",
       "commit": null,
       "check": "tests",
-      "private": true
+      "private": true,
+      "access": [
+        [
+          "local_files"
+        ],
+        [
+          "github_read"
+        ]
+      ]
     },
     "design": {
       "repository": "Agent-DesignKit",
       "entry": "SKILL.md",
       "commit": null,
-      "private": true
+      "private": true,
+      "access": [
+        [
+          "local_files"
+        ],
+        [
+          "github_read"
+        ]
+      ]
     },
     "code": {
       "repository": "Agent-Code",
       "entry": "PLAYBOOK.md",
       "commit": "f5575879923d0e145267ea2d27e7ecc5c7b7ebfc",
-      "check": "examples"
+      "check": "examples",
+      "access": [
+        [
+          "local_files"
+        ],
+        [
+          "github_read"
+        ]
+      ]
     },
     "research": {
       "repository": "Agent-Research",
       "entry": "PLAYBOOK.md",
-      "commit": "6e13ac50a0b61fe1ebe85c8f2b36a5fa682cb5cc"
+      "commit": "6e13ac50a0b61fe1ebe85c8f2b36a5fa682cb5cc",
+      "access": [
+        [
+          "local_files"
+        ],
+        [
+          "github_read"
+        ]
+      ]
     },
     "review": {
       "repository": "Agent-Review",
       "entry": "PLAYBOOK.md",
-      "commit": "71875e871f4e74207e9a5a849cd3215b7f343c54"
+      "commit": "71875e871f4e74207e9a5a849cd3215b7f343c54",
+      "access": [
+        [
+          "local_files"
+        ],
+        [
+          "github_read"
+        ]
+      ]
     },
     "learn": {
       "repository": "Agent-Brain",
       "entry": "agent-learn/SKILL.md",
-      "commit": null
+      "commit": null,
+      "access": [
+        [
+          "local_files"
+        ],
+        [
+          "github_read"
+        ]
+      ]
     }
+  },
+  "capabilities": {
+    "local_files": "实际读取本地目标文件",
+    "local_python": "实际运行 Python",
+    "git": "实际运行 Git",
+    "github_read": "实际读取目标仓库",
+    "github_write": "确认目标仓库写权限，另需用户授权",
+    "web": "实际检索或读取来源",
+    "browser": "实际运行浏览器",
+    "image": "实际使用图像工具",
+    "independent_review": "具备单独执行者且可提供证据"
+  },
+  "platforms": {
+    "chatgpt": "检查连接器、当前对话工具和是否有可执行环境",
+    "codex": "检查项目工作区、shell、Git、网络与审批",
+    "claude_code": "检查本地工作区、工具、MCP 和审批",
+    "other": "逐项核验，默认未知"
   }
 }

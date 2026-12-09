@@ -1,4 +1,4 @@
-# Agent-Runtime v0.1
+# Agent-Runtime v0.2
 
 Brain 负责理解任务和选择模块；Runtime 负责将已选择的模块与本地工具、实际仓库版本、执行许可和测试结果对应。不是新的 AI 模型，也不是自动启动多个 AI 的框架。
 
@@ -29,3 +29,7 @@ run-check 只运行登记的 unittest 测试入口（Brain、Memory、Code），
 ## 验收
 
 在 Agent-Brain 根目录运行 `python3 -m unittest discover -s tests -v`。Runtime 的自动测试覆盖锁格式、缺失模块、版本与脏工作区判定、审批阻断及测试退出码传播。真实多平台连接器、私有库访问与独立 AI 调度不在 v0.1 自动化范围内。
+
+## 可移植协议
+
+见 [CONTRACTS.md](CONTRACTS.md)：实际能力声明、平台适配、统一任务状态和交接、独立审查准入及外部 Skill 风险扫描。它们不自动赋予工具权限。
