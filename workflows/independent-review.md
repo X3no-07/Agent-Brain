@@ -14,7 +14,7 @@
 
 ## 本次六库 PR 的合并顺序（2026-12-09，六个 PR #1）
 
-1. 先合 Agent-Brain PR #1（`feat/agent-runtime`）。Agent-Review 的 `INDEPENDENT.md` 已改用 Brain head 的固定 SHA 链接（`blob/311690642a6034fe24617f5cbbd1e15871f27115/...`），不依赖 `feat/agent-runtime` 分支存在，Brain 合并删分支后这两条链接仍然有效，无需再改。
+1. 先合 Agent-Brain PR #1（`feat/agent-runtime`）。Agent-Review 的 `INDEPENDENT.md` 已改用 Brain head 的固定 SHA 链接（`blob/5b08731e2319af5aa705ffe0f658babe2904c35a/...`），不依赖 `feat/agent-runtime` 分支存在，Brain 合并删分支后这两条链接仍然有效，无需再改。
 2. 再合 Agent-Code、Agent-Research、Agent-Review、Agent-DesignKit、Agent-Memory 的 PR #1，这五者之间没有合并顺序依赖，任意顺序均可。
 3. Code、Research、Review 三库合完后，立即把 Brain `runtime/registry.json` 里 code、research、review 三处 pin 更新为各库合并后的 main SHA，并重跑 `python3 -B runtime/check_public_pins.py` 复核。**pin 现在不要动**：三处 pin 目前等于三库合并前的 main SHA，提前改成 PR head SHA 是错的（head 还在功能分支上，未进 main）；只有三库合并后，新的 main SHA 才是正确的 pin 值。
 4. 合并后复核：抓取 Review `INDEPENDENT.md` 里的两个 SHA 链接，应返回 200；`git ls-remote` 取三库 main SHA，与更新后的 registry pin 逐项比对，应完全一致。
