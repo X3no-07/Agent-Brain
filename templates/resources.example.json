@@ -1,0 +1,6 @@
+{
+  "schema": 1,
+  "memory": null,
+  "toolkit": null,
+  "notes": "Replace null privately with an authorized source locator; never put credentials here."
+}
