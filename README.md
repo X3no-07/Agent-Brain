@@ -1,17 +1,33 @@
 # Agent-Hub (Agent-Brain)
 
-A public, opt-in resource discovery workflow for existing AI agents. Preserve the host model's native reasoning. Retrieve relevant resources only when requested.
+On-demand memory, workflow and tool discovery for AI agents.
 
-## Use
+Use the Hub to find useful resources for a task without changing the agent's default behavior. It is a documented discovery protocol, not a hosted search engine, model or autonomous scheduler.
 
-Give an agent with repository access this instruction and a task:
+## Quick start
 
-> Use Agent-Brain for this task. Retrieve relevant authorized memory, workflows and available tools, then report what you found.
+Give an agent that can access this repository a task and the following instruction:
 
-Follow [WORKFLOW.md](WORKFLOW.md). A new conversation does not automatically activate this repository. No personal configuration or external model is required. This repository contains documentation and templates, not a hosted search service.
+> Use Agent-Brain. Find relevant authorized memory, suitable workflows and tools for this task, then tell me what you found and what is actually available.
 
-## For developers
+No automatic startup instructions or installation required. Without access to a resource, the agent reports the gap and continues with available resources.
 
-[Set up your own private Memory and Toolkit](DEVELOPERS.md). Both are independently owned and optional; the public Hub does not know their locations unless you configure them privately. Use the [example resource configuration](templates/resources.example.json) as a starting point, not as a live credential file.
+## How it works
 
-The previous implementation remains in its historical revision. Professional workflows and optional execution utilities belong in a separately configured toolkit.
+Task → relevant memory → relevant workflows → required tools → resource report.
+
+[Read the workflow](WORKFLOW.md). The host AI decides how to reason and execute within the user's request and permissions.
+
+## Bring your own resources
+
+[Developer setup](DEVELOPERS.md) explains how to create your own private Memory and Toolkit, register resources and grant access privately. Both are optional.
+
+- [Memory template](templates/memory/INDEX.md): project history and preferences.
+- [Toolkit template](templates/toolkit/INDEX.md): reusable workflows, skills and tools.
+- [Example configuration](templates/resources.example.json): empty, generic source locators.
+
+Do not publish private repositories, credentials, resource locations or personal context.
+
+## Status
+
+Documentation and templates are available. Cross-platform behavior depends on actual agent access and has to be verified in the target host. Static checks do not prove retrieval quality.
