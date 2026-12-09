@@ -48,7 +48,7 @@
     "code": {
       "repository": "Agent-Code",
       "entry": "PLAYBOOK.md",
-      "commit": "f5575879923d0e145267ea2d27e7ecc5c7b7ebfc",
+      "commit": "9b626fde5522a88f3ebb29d3ea2c95976ab15bd7",
       "check": "examples",
       "access": [
         [
@@ -62,7 +62,7 @@
     "research": {
       "repository": "Agent-Research",
       "entry": "PLAYBOOK.md",
-      "commit": "6e13ac50a0b61fe1ebe85c8f2b36a5fa682cb5cc",
+      "commit": "38e21f7d0c3ba4f53e65c289c5efb84f7ae008d6",
       "check": "tests",
       "access": [
         [
@@ -76,7 +76,7 @@
     "review": {
       "repository": "Agent-Review",
       "entry": "PLAYBOOK.md",
-      "commit": "71875e871f4e74207e9a5a849cd3215b7f343c54",
+      "commit": "e34501c12ae376c69c4a705a5bb2e8e404ec1b8f",
       "check": "tests",
       "access": [
         [
