@@ -1,0 +1,18 @@
+# v0.1.0-beta — release notes
+
+Initial public beta of the documented Agent-Brain protocol.
+
+- Opt-in discovery across Memory, Workflow, Skill, Tool, Reference and Regression.
+- Short progress snapshots by default; full project-memory and resource tables on request.
+- Explicit update and read-only memory-check operations.
+- Private resource configuration and authorized sibling-library discovery.
+- Generic Memory and Toolkit templates, developer setup and an illustrative PDF debugging example.
+- MIT license for this repository.
+
+## Getting started
+
+Read the [README](README.md) for a quick start and ask your AI to follow [WORKFLOW.md](WORKFLOW.md) with an actual task and authorized resources.
+
+## Limitations
+
+This is a protocol, not an installed search backend, context compactor, security sandbox or agent runtime. Repository checks cover document consistency; actual cross-host retrieval quality, write permissions, context savings and task success require independent verification in each host. Private resources are not included.
