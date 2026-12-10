@@ -1,6 +1,8 @@
 # Agent-Brain
 
-**Give your AI the right resources, only when it needs them.**
+**Keep AI native. Extend it on demand.**
+
+*Accumulate knowledge, not prompts.*
 
 Agent-Brain is a lightweight, opt-in resource discovery protocol for AI assistants. It helps an agent find relevant project memory, workflows, skills, tools, references and regression checks while leaving its native reasoning and everyday behavior intact.
 
@@ -8,9 +10,11 @@ It is not a new model, an agent runtime, or a hosted memory service.
 
 ## Why Agent-Brain?
 
-As projects grow, decisions, useful tools and lessons from previous attempts become scattered across chats, repositories and documents. Loading every instruction and historical record into every task can introduce irrelevant context, conflicting rules and unnecessary overhead.
+AI assistants already have their own reasoning, tools and ways of working. As you use them, useful knowledge, skills, methods and lessons accumulate across conversations, projects and files. Turning all of that into permanent instructions can introduce irrelevant context, conflicting rules and unnecessary overhead.
 
-Agent-Brain takes a different approach: discover the resources relevant to the current task, then let the host AI decide how to use them within your authorization. Any improvement in context usage or task quality should be measured in the host, not assumed.
+Agent-Brain separates accumulated resources from the AI's everyday behavior. Invoke it when a task benefits from additional context or capabilities; otherwise, keep using the AI as usual. The host AI discovers relevant resources and chooses how to reason and execute within your authorization.
+
+The goal is to make useful resources reusable over time, without requiring every conversation to carry a growing global prompt. Any improvement in context usage or task quality should be measured in the host, not assumed.
 
 ## Try it in 30 seconds
 
@@ -18,8 +22,8 @@ Use an AI assistant that can read GitHub repositories or local files. Give it a 
 
 ```text
 Use Agent-Brain for this task.
-Read the repository's WORKFLOW.md and find the resources
-needed to fix a PDF export bug.
+Read the repository's WORKFLOW.md and discover relevant
+resources for my current task: [describe your task].
 Return a short progress snapshot.
 ```
 
@@ -40,7 +44,7 @@ No Agent-Brain service, API key or installation is required. Your assistant stil
                        /            \
                       v              v
               Agent-Memory       Agent-Toolkit
-              private libraries  private libraries
+              private library    private library
               project knowledge  reusable capabilities
                        \            /
                         v          v
@@ -76,28 +80,44 @@ These are discovery categories, not six mandatory databases. A resource may serv
 
 For explicit full retrieval, the [workflow](WORKFLOW.md) defines a project-memory table and a six-category resource report. Ordinary retrieval stays concise. A snapshot displayed in a reply is not automatically saved.
 
-## Example: fixing a PDF export bug
+## Accumulate resources, not permanent instructions
 
-**Illustrative scenario, not a measured benchmark.** Imagine a project whose PDF exporter already has a rendering pipeline and a test for long Chinese tables. The first page of a newly exported report has clipped text.
+```text
+Native AI + current task
+          |
+          v
+Relevant resources, on demand
+          |
+          v
+Host AI reasons and executes (when authorized)
+          |
+          v
+Useful new knowledge, methods or test cases
+          |
+          |  Only with explicit user approval to save
+          v
+Authorized resource libraries
+          |
+          +----> Available for future relevant tasks
+```
 
-Without project context, an assistant might propose replacing the PDF library or investigating the layout from scratch. An assistant with good native tools could also find the same resources on its own.
+Resource libraries can grow independently of the AI's execution instructions. A useful lesson from one task may become a memory, a reusable procedure, a specialized skill or a regression check. Future tasks can retrieve it when relevant rather than loading it into every conversation.
 
-With Agent-Brain, an example discovery result could be:
+## Where Agent-Brain helps
 
-| Resource | Example finding |
+| Situation | What relevant resources can provide |
 | --- | --- |
-| Memory | Preserve the current PDF library; a previous fix addressed page breaks. |
-| Workflow | Reproduce the clipping, isolate the cause, make a small change. |
-| Skill | PDF layout and visual inspection. |
-| Tool | The existing exporter and an available page renderer, if verified. |
-| Reference | Exporter source and a failing synthetic document. |
-| Regression | Long tables, Chinese glyph coverage and multipage export. |
+| Long-running project | Previous decisions, current state, successful approaches and failed attempts |
+| New conversation | Relevant saved context without requiring the entire old transcript |
+| Different AI or host | Reuse of authorized resources, subject to actual access |
+| Unfamiliar task | Previously collected skills, workflows, tools and references |
+| Recurring problem | Prior experience and known failure cases |
+| Complex deliverable | Task-specific methods, acceptance criteria and regression checks |
+| Simple everyday question | No Brain invocation needed |
 
-A concise reply might be:
+These are illustrative use cases, not measured comparisons against other AI assistants. The same assistant in the same conversation can benefit from relevant resources; changing models or starting a new chat is not required.
 
-> Found the existing exporter and three relevant regression cases. The reported clipping still needs reproduction. Next: inspect the rendered failing page before choosing a fix. No files or memory changed.
-
-The result is a resource map, not a forced implementation plan or proof of a successful fix. Actual availability and test results must be established by the host.
+An AI may already discover some of these resources using its native capabilities. Agent-Brain provides a consistent, explicit way to organize discovery and reuse across tasks, not a claim that native AI cannot do them.
 
 ## Set up your own resources
 

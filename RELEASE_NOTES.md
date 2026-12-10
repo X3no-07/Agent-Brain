@@ -6,7 +6,7 @@ Initial public beta of the documented Agent-Brain protocol.
 - Short progress snapshots by default; full project-memory and resource tables on request.
 - Explicit update and read-only memory-check operations.
 - Private resource configuration and authorized sibling-library discovery.
-- Generic Memory and Toolkit templates, developer setup and an illustrative PDF debugging example.
+- Generic Memory and Toolkit templates, developer setup and illustrative on-demand resource reuse scenarios.
 - MIT license for this repository.
 
 ## Getting started
