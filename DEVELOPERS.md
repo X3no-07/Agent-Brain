@@ -4,13 +4,13 @@
 
 Create two **private** GitHub repositories under your own account, for example Agent-Memory and Agent-Toolkit. On GitHub, choose Private when creating each repository; check the visibility before adding content. Alternatively use private local folders. Do not fork someone else's personal repository or expose private Git history.
 
-Memory stores project knowledge, preferences, verified experience and personal workflows. Toolkit stores reusable methods, skills, scripts, examples and tool catalogs. Neither is required for Agent-Brain to work. Use your own access controls and keep credentials outside repository files.
+Memory stores current project snapshots, relevant history, preferences, project workflows, reference pointers and regression lists. Toolkit stores reusable workflows, skills, tools, examples, references and regression methods. Neither is required for Agent-Brain to work. Use your own access controls and keep credentials outside repository files.
 
 ## 2. Initialize the libraries
 
 Copy the generic [Memory template](templates/memory/INDEX.md) into your private memory repository as INDEX.md. Keep records scoped and dated; retain provenance and corrections. Use access-limited project folders or metadata rather than a public index.
 
-Copy the generic [Toolkit template](templates/toolkit/INDEX.md) into your private toolkit as INDEX.md. Organize by task or deliverable (code, research, review, design, learning, documents, or your own categories). Register workflow entry paths, relevant tools, prerequisites, versions, license and verification status. Store original or authorized materials only.
+Copy the generic [Toolkit template](templates/toolkit/INDEX.md) into your private toolkit as INDEX.md. Organize by task or deliverable (code, research, review, design, learning, documents, or your own categories). Register relevant workflow, skill, tool, reference and regression entries with source, prerequisites and verification status. Store original or authorized materials only.
 
 The templates are starting points, not mandatory data schemas or globally loaded instructions.
 
@@ -22,7 +22,7 @@ The example JSON is an interchange format, not an automatic integration. An agen
 
 ## 4. Invoke and verify
 
-Ask the agent to use Agent-Brain for a specific task and point it to the authorized sources. Check that returned resources are relevant and actually accessible, and that no private information is copied to a public destination. Try a no-memory case, an inaccessible-tool case, a relevant task and an unrelated new conversation. A static document check does not establish cross-platform behavior; validate in your own host.
+Ask the agent to use Agent-Brain for a specific task and point it to the authorized sources. Check that the default response is a short progress snapshot, that a requested resource report covers the six categories with honest availability, that no memory is saved without an explicit write request, and that no private information is copied to a public destination. Try a no-memory case, an inaccessible-tool case, a relevant task and an unrelated new conversation. A static document check does not establish cross-platform behavior; validate in your own host.
 
 ## 5. Contribute safely
 

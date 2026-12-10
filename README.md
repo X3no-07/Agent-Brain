@@ -1,33 +1,17 @@
 # Agent-Brain
 
-On-demand memory, workflow and tool discovery for AI agents.
+On-demand resource discovery for AI agents.
 
-Use Agent-Brain to find useful resources for a task without changing the agent's default behavior. It is a documented discovery protocol, not a hosted search engine, model or autonomous scheduler.
+Find relevant memory, workflows, skills, tools, references and regression checks without changing the AI's default behavior.
 
 ## Quick start
 
-Give an agent that can access this repository a task and the following instruction:
+> Use Agent-Brain for this task: [your task].
 
-> Use Agent-Brain. Find relevant authorized memory, suitable workflows and tools for this task, then tell me what you found and what is actually available.
+[Workflow](WORKFLOW.md): task → relevant resources → concise progress snapshot. Ask for a detailed resource report when needed. Read-only by default; save only on explicit request.
 
-No automatic startup instructions or installation required. Without access to a resource, the agent reports the gap and continues with available resources.
+## Developer setup
 
-## How it works
+Use your own authorized private [Memory](templates/memory/INDEX.md) and [Toolkit](templates/toolkit/INDEX.md) or existing resources. See the [setup guide](DEVELOPERS.md) and [generic configuration](templates/resources.example.json). No private source locators or credentials belong in this public repository.
 
-Task → relevant memory → relevant workflows → required tools → resource report.
-
-[Read the workflow](WORKFLOW.md). The host AI decides how to reason and execute within the user's request and permissions.
-
-## Bring your own resources
-
-[Developer setup](DEVELOPERS.md) explains how to create your own private Memory and Toolkit, register resources and grant access privately. Both are optional.
-
-- [Memory template](templates/memory/INDEX.md): project history and preferences.
-- [Toolkit template](templates/toolkit/INDEX.md): reusable workflows, skills and tools.
-- [Example configuration](templates/resources.example.json): empty, generic source locators.
-
-Do not publish private repositories, credentials, resource locations or personal context.
-
-## Status
-
-Documentation and templates are available. Cross-platform behavior depends on actual agent access and has to be verified in the target host. Static checks do not prove retrieval quality.
+This is a documented protocol; actual retrieval depends on host access and must be tested in the target environment.

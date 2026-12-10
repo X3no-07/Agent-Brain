@@ -1,3 +1,3 @@
 # Repository development
 
-When modifying this repository, preserve the single opt-in discovery workflow and developer documentation. Do not include private resource locations, personal data, credentials or platform-specific personal rules. Do not make Agent-Brain a default global agent instruction. For explicit Agent-Brain calls, use WORKFLOW.md. Verify changes using the repository tests.
+Keep WORKFLOW.md short, opt-in, read-only by default and task-specific. No private information or resource locators in public files. Preserve the six resource categories and concise snapshot default. Run repository tests after changes.

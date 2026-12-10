@@ -19,11 +19,16 @@ class BrainDocs(unittest.TestCase):
 
     def test_workflow_contract(self):
         s = (ROOT / "WORKFLOW.md").read_text()
-        steps = ["Receive task", "Retrieve relevant memory", "Retrieve relevant workflows", "Discover tools", "Return findings"]
+        steps = ["Receive task", "Retrieve relevant resources", "Return a snapshot"]
         self.assertEqual([s.index(x) for x in steps], sorted(s.index(x) for x in steps))
+        for category in ["Memory", "Workflow", "Skill", "Tool", "Reference", "Regression"]:
+            self.assertIn("**" + category + ":**", s)
         self.assertIn("explicitly invokes", s)
-        self.assertIn("No default model calls", s)
-        self.assertIn("not claim an installed search backend", s)
+        self.assertIn("Read-only discovery by default", s)
+        self.assertIn("only when the user explicitly requests that write", s)
+        self.assertIn("A displayed snapshot is not a saved record", s)
+        self.assertIn("By default, show only current progress", s)
+        self.assertIn("On request, expand", s)
         self.assertIn("private", s)
 
 if __name__ == "__main__":
