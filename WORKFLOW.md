@@ -24,7 +24,7 @@ This is a documented protocol, not an installed search engine or context-storage
 
 ## Private resource entry
 
-Prefer an authorized resource configuration or locators provided by the user. If absent and invoked with an owner-qualified repository, look for conventional sibling Memory and Toolkit repositories in that namespace through the existing authorized connection only, verify access and intended identity, then use their indexes. Names are candidates, not permission or proof of ownership. If not identifiable or accessible, ask for private locators or access and continue with available resources. Never publish personal locators or request credentials in chat. No automatic startup or cross-host access is implied.
+Prefer an authorized resource configuration or locators provided by the user. If absent and invoked with an owner-qualified repository, look for conventional sibling repositories named `Agent-Memory` and `Agent-Toolkit` in that namespace through the existing authorized connection only, verify access and intended identity, then use their indexes. Names are candidates, not permission or proof of ownership. If not identifiable or accessible, ask for private locators or access and continue with available resources. Never publish personal locators or request credentials in chat. No automatic startup or cross-host access is implied.
 
 ## Full retrieval (only on explicit request)
 
