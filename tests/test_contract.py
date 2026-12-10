@@ -31,5 +31,17 @@ class BrainDocs(unittest.TestCase):
         self.assertIn("On request, expand", s)
         self.assertIn("private", s)
 
+    def test_full_retrieval_tables(self):
+        s = (ROOT / "WORKFLOW.md").read_text()
+        full = s.split("## Full retrieval (only on explicit request)", 1)[1]
+        memory, resources = full.split("### Resource retrieval", 1)
+        for field in ["Goal", "Snapshot", "Decisions", "History", "Experience", "To-do"]:
+            self.assertIn("| " + field + " |", memory)
+        for field in ["Memory", "Workflow", "Skill", "Tool", "Reference", "Regression"]:
+            self.assertIn("| " + field + " |", resources)
+        self.assertIn("Source / availability", resources)
+        self.assertIn("Full retrieval does not imply permission to write", full)
+        self.assertIn("Ordinary invocations still return a short progress snapshot", full)
+
 if __name__ == "__main__":
     unittest.main()

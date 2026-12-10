@@ -8,7 +8,7 @@ Find relevant memory, workflows, skills, tools, references and regression checks
 
 > Use Agent-Brain for this task: [your task].
 
-[Workflow](WORKFLOW.md): task → relevant resources → concise progress snapshot. Ask for a detailed resource report when needed. Read-only by default; save only on explicit request.
+[Workflow](WORKFLOW.md): task → relevant resources → concise progress snapshot. Ask for full retrieval to receive the project-memory table (when applicable) and six-category resource table. Read-only by default; save only on explicit request.
 
 ## Developer setup
 
