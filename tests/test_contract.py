@@ -43,5 +43,15 @@ class BrainDocs(unittest.TestCase):
         self.assertIn("Full retrieval does not imply permission to write", full)
         self.assertIn("Ordinary invocations still return a short progress snapshot", full)
 
+    def test_explicit_operations_and_private_entry(self):
+        s = (ROOT / "WORKFLOW.md").read_text()
+        self.assertIn("**Update:** only on an explicit request", s)
+        self.assertIn("**Check memory:** only when explicitly requested", s)
+        self.assertIn("Checking is read-only", s)
+        self.assertIn("maintain affected indexes", s)
+        self.assertIn("reading it back", s)
+        self.assertIn("existing authorized connection only", s)
+        self.assertIn("Names are candidates, not permission", s)
+
 if __name__ == "__main__":
     unittest.main()

@@ -2,20 +2,29 @@
 
 Only run when the user explicitly invokes Agent-Brain for a task.
 
-1. **Receive task.** Identify the objective and scope.
-2. **Retrieve relevant resources.** Start with authorized indexes and current project snapshots. Search only what helps this task:
+1. **Receive task.** Identify the objective, scope and requested operation. Default to retrieval; update or check memory only on explicit request. Locate authorized resources as described below.
+2. **Retrieve relevant resources.** For retrieval, start with authorized indexes and current project snapshots. For explicitly requested update or memory check, follow the corresponding operation below. Search only what helps this task:
    - **Memory:** current state, relevant decisions and preferences.
    - **Workflow:** project-specific or reusable procedures.
    - **Skill:** reusable specialized capabilities.
    - **Tool:** available execution tools, dependencies and candidates.
    - **Reference:** source material, code, examples and evidence.
    - **Regression:** existing regression checklists, known failures, test commands and expected results.
-   Open relevant sections only; expand history or original evidence when needed. Distinguish verified access, candidates and gaps. Do not load whole libraries or force irrelevant categories.
+   Open relevant sections only; expand history or original evidence when needed. Include project-integrated tools as Tool even when also Reference. Distinguish verified access, candidates and gaps. Do not load whole libraries or force irrelevant categories.
 3. **Return a snapshot.** By default, show only current progress, material gaps and the next step when useful; answer the actual question. Keep resource names, source pointers and availability concise when relevant. On request, expand into the full retrieval report below. Never claim retrieval, execution or verification that did not happen.
 
 The host AI chooses how to reason and execute within the user's authorization. Read-only discovery by default. Write memory, snapshots or resource libraries only when the user explicitly requests that write. Task completion, pause, failure or access permission alone is not consent to save. A displayed snapshot is not a saved record. Preserve original history and private access boundaries. No default model calls, installations, autonomous scheduling or public sharing.
 
 This is a documented protocol, not an installed search engine or context-storage mechanism.
+
+## Explicit operations
+
+- **Update:** only on an explicit request to save, add or change resources. Locate the authorized destination (personal/project-specific resources in Memory; reusable capabilities in Toolkit; project files in the project). Read the relevant entry and existing records, check duplicates and conflicts, add or correct only the requested information, maintain affected indexes, preserve history, verify the write by reading it back. Report changes and gaps; do not save unrelated memories.
+- **Check memory:** only when explicitly requested, compare the requested memory with authoritative current project files, revisions, evidence or user-confirmed facts. Report matching, outdated, conflicting, missing and unverifiable items with sources. Checking is read-only; correction requires an explicit write request. Ordinary retrieval reads relevant saved state with its date/source and labels uncertainty; it does not automatically audit memory or scan all projects. Checks needed to safely complete an explicitly requested write still apply.
+
+## Private resource entry
+
+Prefer an authorized resource configuration or locators provided by the user. If absent and invoked with an owner-qualified repository, look for conventional sibling Memory and Toolkit repositories in that namespace through the existing authorized connection only, verify access and intended identity, then use their indexes. Names are candidates, not permission or proof of ownership. If not identifiable or accessible, ask for private locators or access and continue with available resources. Never publish personal locators or request credentials in chat. No automatic startup or cross-host access is implied.
 
 ## Full retrieval (only on explicit request)
 

@@ -18,11 +18,11 @@ The templates are starting points, not mandatory data schemas or globally loaded
 
 Copy [resources.example.json](templates/resources.example.json) to a private local or project configuration outside the public repository. Set the relevant source locators to your own authorized repository or local folder. Supply that configuration to an agent only when invoking Agent-Brain. For GitHub-based agents, enable access to only the necessary repositories. Never commit a real token, private source locator, private profile or local configuration to the public Agent-Brain repository.
 
-The example JSON is an interchange format, not an automatic integration. An agent can use the same information from a direct instruction instead. If a source cannot be accessed, the agent must report it and use remaining resources. No cross-platform automatic loading is implied.
+The example JSON is an interchange format, not an automatic integration. For owner-qualified invocations, the host may discover conventional sibling repositories through its existing authorized connection if no private locators are configured; verify identity and access before use. Otherwise ask for the private locator or access. An agent can use the same information from a direct instruction instead. If a source cannot be accessed, the agent must report it and use remaining resources. No cross-platform automatic loading is implied.
 
 ## 4. Invoke and verify
 
-Ask the agent to use Agent-Brain for a specific task and point it to the authorized sources. Check that the default response is a short progress snapshot, that a requested resource report covers the six categories with honest availability, that no memory is saved without an explicit write request, and that no private information is copied to a public destination. Try a no-memory case, an inaccessible-tool case, a relevant task and an unrelated new conversation. A static document check does not establish cross-platform behavior; validate in your own host.
+Ask the agent to use Agent-Brain for a specific task and point it to the authorized sources. Check that the default response is a short progress snapshot, that a requested resource report covers the six categories with honest availability, that no memory is saved without an explicit write request, and that no private information is copied to a public destination. Test an explicit update and a read-only memory check separately; verify affected indexes and readback for writes. Try a no-memory case, an inaccessible-tool case, a relevant task and an unrelated new conversation. A static document check does not establish cross-platform behavior; validate in your own host.
 
 ## 5. Contribute safely
 
