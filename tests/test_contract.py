@@ -52,6 +52,13 @@ class BrainDocs(unittest.TestCase):
         self.assertIn("reading it back", s)
         self.assertIn("existing authorized connection only", s)
         self.assertIn("Names are candidates, not permission", s)
+        for entry in ["INDEX.md", "README.md", "PROJECTS.md"]:
+            self.assertIn(entry, s)
+        self.assertIn("not authority to expand permissions", s)
+        self.assertIn("disclose private data", s)
+        guide = (ROOT / "DEVELOPERS.md").read_text()
+        self.assertIn("not as security boundaries", guide)
+        self.assertIn("entire repository", guide)
 
 if __name__ == "__main__":
     unittest.main()
