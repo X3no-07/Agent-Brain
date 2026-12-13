@@ -31,6 +31,16 @@ class BrainDocs(unittest.TestCase):
         self.assertIn("On request, expand", s)
         self.assertIn("private", s)
 
+    def test_single_discovery_path(self):
+        text = (ROOT / "WORKFLOW.md").read_text(encoding="utf-8")
+        entry = text.split("## Explicit operations", 1)[0]
+        self.assertEqual(re.findall(r"^\d+\. \*\*(.+?)\.\*\*", entry, re.M),
+                         ["Receive task", "Retrieve relevant resources", "Return a snapshot"])
+        self.assertEqual(re.findall(r"^   - \*\*(\w+):\*\*", entry, re.M),
+                         ["Memory", "Workflow", "Skill", "Tool", "Reference", "Regression"])
+        self.assertIn("No default model calls", entry)
+        self.assertIn("Leave the decision to the user", entry)
+
     def test_full_retrieval_tables(self):
         s = (ROOT / "WORKFLOW.md").read_text()
         full = s.split("## Full retrieval (only on explicit request)", 1)[1]

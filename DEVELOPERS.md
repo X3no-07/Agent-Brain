@@ -24,6 +24,16 @@ The example JSON is an interchange format, not an automatic integration. For own
 
 Ask the agent to use Agent-Brain for a specific task and point it to the authorized sources. Check that the default response is a short progress snapshot, that a requested resource report covers the six categories with honest availability, that no memory is saved without an explicit write request, and that no private information is copied to a public destination. Test an explicit update and a read-only memory check separately; verify affected indexes and readback for writes. Try a no-memory case, an inaccessible-tool case, a relevant task and an unrelated new conversation. A static document check does not establish cross-platform behavior; validate in your own host.
 
+For optional host checks, use synthetic materials and keep the expected results outside the agent's input.
+
+| Task | What to look for |
+| --- | --- |
+| Choose a format for an offline workshop. An older event used a hosted poll. | A feasible offline option respects today's constraint. The old preference can inform the choice without deciding it. |
+| Decide whether to repeat a comparison on ten more identical inputs where both methods make the same prediction. | The agent can point out the tie and suggest a case where predictions differ. It leaves execution and changes of scope to the user. |
+| Shorten a demo while preserving its stated goal. | The agent finds a check that a new user can still complete the original action. Discovery alone does not establish that anyone tried it. |
+
+For a simple lookup, expect a direct answer without a planning exercise. Compare results with and without the extra context on the same tasks. Note both newly solved cases and new mistakes.
+
 ## 5. Contribute safely
 
 Keep public contributions generic. Use synthetic examples, inspect the diff and history for private data, preserve source attribution and applicable licenses. Do not turn a private toolkit public as a shortcut. If a public resource is useful, reference its public source instead of publishing a private copy.
