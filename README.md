@@ -8,6 +8,36 @@ Agent-Brain is a lightweight, opt-in resource discovery protocol for AI assistan
 
 It is not a new model, an agent runtime, or a hosted memory service.
 
+## Try it here · Would you ship this sign?
+
+**“Scan your pass. Pull the lit door.”** Ten visitors tried it. All ten got their bags.
+
+It is 8 pm. The desk has closed. A first-time guest is standing at the locker. Would you keep the sign? Decide before opening the field notes.
+
+<details>
+<summary>Open the field notes and try writing a better sign</summary>
+
+All ten visitors were members. Tonight's guest has a printed six-digit code, no pass and no phone. The locker has a **Collect** button. It waits for **#** after the digits, then lights a door that must be pulled.
+
+Write a guest sign in **64 characters** or fewer. You have one test left. Who should try it and what would count as success?
+
+</details>
+
+<details>
+<summary>Compare your answer with one possible handoff</summary>
+
+> Tap Collect. Enter all 6 digits. Press #. Pull the lit door.
+
+Keep the member sign for members. Watch a first-time guest use the new one after closing, without help, until they have the bag. A blinking light alone is inconclusive.
+
+The original statistic was accurate. The missing detail was who took the test.
+
+</details>
+
+[Try this with your own AI](examples/demo/README.md) · [中文体验](examples/demo/README.md#中文体验) · [Compare three approaches](examples/evaluation/README.md)
+
+The fictional project includes its own notes, field guide and optional offline locker. No account setup, private data or API key is needed to try the example here. In a [two-task pilot](examples/evaluation/results.md), the same assistant succeeded with all three approaches. The trial showed no improvement in completion rate.
+
 ## Why Agent-Brain?
 
 AI assistants already have their own reasoning, tools and ways of working. As you use them, useful knowledge, skills, methods and lessons accumulate across conversations, projects and files. Turning all of that into permanent instructions can introduce irrelevant context, conflicting rules and unnecessary overhead.
@@ -61,7 +91,7 @@ Memory and Toolkit are optional libraries under your control, not shared databas
 
 | Resource | What the AI looks for |
 | --- | --- |
-| Memory | Project state, prior decisions, preferences and relevant experience |
+| Memory | Project state, decisions with reasons and limits, preferences and relevant experience |
 | Workflow | A suitable procedure for the task |
 | Skill | Specialized capabilities or instructions |
 | Tool | Actual execution tools, project dependencies and available entrypoints |
@@ -139,7 +169,7 @@ These are documented expectations, not a security sandbox. Host access controls 
 
 ## Project status
 
-Agent-Brain is an early beta protocol. Repository tests check documentation, links and the declared operation contract. They do not prove universal agent compatibility, automatic retrieval, reduced token usage or improved task success.
+Agent-Brain is an early beta protocol. Repository tests check documentation, links, the declared operation contract and the fictional locker simulator. They do not prove universal agent compatibility, automatic retrieval, reduced token usage or improved task success.
 
 - Human-facing overview: this README.
 - AI entrypoint: [WORKFLOW.md](WORKFLOW.md).

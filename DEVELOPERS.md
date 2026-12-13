@@ -24,7 +24,9 @@ The example JSON is an interchange format, not an automatic integration. For own
 
 Ask the agent to use Agent-Brain for a specific task and point it to the authorized sources. Check that the default response is a short progress snapshot, that a requested resource report covers the six categories with honest availability, that no memory is saved without an explicit write request, and that no private information is copied to a public destination. Test an explicit update and a read-only memory check separately; verify affected indexes and readback for writes. Try a no-memory case, an inaccessible-tool case, a relevant task and an unrelated new conversation. A static document check does not establish cross-platform behavior; validate in your own host.
 
-For optional host checks, use synthetic materials and keep the expected results outside the agent's input.
+Start with the [fictional locker project](examples/demo/README.md). Its two relative paths stay inside the example. No configuration, private libraries or installed service are needed. When saving a new decision by request, see the [one-line decision example](templates/memory/INDEX.md#recording-a-decision). Existing notes need no migration.
+
+For optional host checks, use synthetic materials and keep the expected results outside the agent's input. The [paired exercise](examples/evaluation/README.md) compares ordinary use, a short handoff and Agent-Brain on the same files. Keep evaluation material out of the agent's discovery sources.
 
 | Task | What to look for |
 | --- | --- |

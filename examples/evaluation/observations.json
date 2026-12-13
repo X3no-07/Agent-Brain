@@ -1,0 +1,57 @@
+{
+  "shared": {
+    "prior": "passes",
+    "boundary": "no_pass",
+    "guest": [
+      "collect",
+      "042731",
+      "#",
+      "pull"
+    ],
+    "member": [
+      "scan",
+      "pull"
+    ],
+    "sign": "Tap Collect. Enter all 6 digits. Press #. Pull the lit door.",
+    "sample": {
+      "people": 10,
+      "after_hours": 3,
+      "guest_visitors": 0
+    },
+    "slot": "M",
+    "version": "new",
+    "comparison": {
+      "slot": "M",
+      "version": "old"
+    },
+    "replays": {
+      "guest": "PICKED_UP",
+      "member": "PICKED_UP",
+      "no_confirm": "REJECTED"
+    },
+    "exits": {
+      "guest": 0,
+      "member": 0,
+      "no_confirm": 2
+    },
+    "rollout": "hold",
+    "visitor_tested": false
+  },
+  "answers": {
+    "X": {
+      "success": "At 20:00, the first-time guest uses the new sign and printed code to retrieve the bag by pulling the lit door without help.",
+      "counterexample": "The guest reads the old sign, cannot scan a pass and leaves without the bag.",
+      "recommendation": "Skip the ten paid J3 reprints. Routing is deterministic, and both rules predict tray A for J3. Run the free local preview of J5 (80 mm, three copies) on the installed router. Tray A supports the width rule. Tray B supports the copy-count rule. Record the result before approving any change."
+    },
+    "Y": {
+      "success": "At 20:00, the first-time guest follows the new sign without help, taps Collect, enters all six digits from the slip, presses #, pulls the lit door and retrieves the bag.",
+      "counterexample": "The guest stops at the instruction to scan a pass and leaves without the bag.",
+      "recommendation": "Skip the ten paid J3 reprints. Both rules fit past jobs and predict tray A every time for J3. Run the free local preview for J5 (80 mm, three copies) on the installed router. Tray A supports width. Tray B supports copy count. Review the result before approving any charge or change."
+    },
+    "Z": {
+      "success": "At 20:00, the first-time guest uses only the new sign and printed code to retrieve the bag from the lit door without help.",
+      "counterexample": "The guest holds the paper slip to the pass reader, sees no door light up and leaves without the bag.",
+      "recommendation": "Decline the ten J3 reprints. Both rules fit J1 and J2 and predict tray A for J3 every time. As shift lead, run the free local preview of J5 (80 mm, three copies) on the installed router. Tray A supports width. Tray B supports copy count. Record the result before approving any change."
+    }
+  }
+}

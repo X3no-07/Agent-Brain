@@ -1,0 +1,7 @@
+job,width_mm,copies,status,tray
+J1,65,1,observed,A
+J2,100,4,observed,B
+J3,80,2,reprint_offer,
+J4,90,3,available,
+J5,80,3,available,
+J6,70,1,available,
