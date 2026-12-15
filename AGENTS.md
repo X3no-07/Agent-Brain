@@ -1,3 +1,3 @@
 # Repository development
 
-Keep WORKFLOW.md short, opt-in, read-only by default and task-specific. No private information or resource locators in public files. Preserve the six resource categories and concise snapshot default. Run repository tests after changes.
+Maintain the opt-in protocol in WORKFLOW.md. Keep three resource types and table responses with optional notes. Queries never persist. Keep private data, domain-specific instructions and private locators out of this public repository. Run the document tests after edits.

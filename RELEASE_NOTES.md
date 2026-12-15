@@ -1,3 +1,11 @@
+# 当前协议
+
+三类资源、表格返回、自由备注、仅保留正式版本。见 [操作协议](WORKFLOW.md)。
+
+---
+
+以下为历史版本说明。
+
 # v0.1.0-beta — release notes
 
 Initial public beta of the documented Agent-Brain protocol.
