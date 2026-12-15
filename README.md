@@ -16,6 +16,8 @@
 
 表下可自由写备注，长短不限，也可以留空。检索结果和建议不留档。只有明确确认的正式内容进入版本历史。普通对话不受表格格式约束。
 
+返回必须符合[固定模板](templates/memory/INDEX.md)。[输出检查](DEVELOPERS.md)可在接入的客户端拦截缺表、缺列或空值。只阅读文档的客户端需自行核对。
+
 ## 入口
 
 [操作协议](WORKFLOW.md) · [表格示例](templates/memory/INDEX.md) · [配置与测试](DEVELOPERS.md) · [版本记录](RELEASE_NOTES.md)
