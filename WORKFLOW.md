@@ -26,6 +26,10 @@ This is a documented protocol, not an installed search engine or context-storage
 
 Prefer an authorized resource configuration or locators provided by the user. If absent and invoked with an owner-qualified repository, look for conventional sibling repositories named `Agent-Memory` and `Agent-Toolkit` in that namespace through the existing authorized connection only, verify access and intended identity, then use their indexes. Names are candidates, not permission or proof of ownership. Use the configured entry first; otherwise open the relevant `INDEX.md` or `README.md`, and `PROJECTS.md` for project discovery if present. Follow relevant links for records, skills and operation guides; do not assume one mandatory filename or read every entry. If not identifiable or accessible, ask for private locators or access and continue with available resources. Never publish personal locators or request credentials in chat. No automatic startup or cross-host access is implied.
 
+## Exam preparation
+
+When invoked for courseware, revision sites or mock papers, look up `exam-preparation` in the authorized capability index and the course entry and learning preferences in Memory. Use the supplied scope and original materials to check coverage, priorities, visuals and answer keys. Select programming exercises only when relevant. For guided practice or feedback on an attempt, look up `agent-learn` and continue from the learner's actual response. Keep examples and progress private. These lookups grant no write access.
+
 ## Full retrieval (only on explicit request)
 
 For a project-related full retrieval, return both tables below, populated with task-relevant findings rather than definitions. For other tasks, provide the resource table and mark project memory as not applicable. Missing, inaccessible, unverified and inapplicable information must be identified honestly; do not invent entries.

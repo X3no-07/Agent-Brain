@@ -41,6 +41,14 @@ class BrainDocs(unittest.TestCase):
         self.assertIn("No default model calls", entry)
         self.assertIn("Leave the decision to the user", entry)
 
+    def test_exam_preparation_discovery(self):
+        section = (ROOT / "WORKFLOW.md").read_text(encoding="utf-8").split(
+            "## Exam preparation", 1)[1].split("## ", 1)[0]
+        for phrase in ("exam-preparation", "agent-learn", "course entry",
+                       "coverage", "only when relevant", "no write access"):
+            self.assertIn(phrase, section)
+        self.assertNotIn("https://", section)
+
     def test_full_retrieval_tables(self):
         s = (ROOT / "WORKFLOW.md").read_text()
         full = s.split("## Full retrieval (only on explicit request)", 1)[1]
