@@ -4,79 +4,42 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+PROTOCOL = (ROOT / "WORKFLOW.md").read_text(encoding="utf-8")
+
 
 class BrainDocs(unittest.TestCase):
-    def test_local_links(self):
+    def test_links(self):
         for p in ROOT.rglob("*.md"):
             for link in re.findall(r"\]\(([^)]+)\)", p.read_text(encoding="utf-8")):
                 if not link.startswith(("https://", "http://", "#")):
                     self.assertTrue((p.parent / link.split("#", 1)[0]).is_file(), (p, link))
 
-    def test_empty_config_is_generic(self):
-        c = json.loads((ROOT / "templates/resources.example.json").read_text())
-        self.assertIsNone(c["memory"])
-        self.assertIsNone(c["toolkit"])
+    def test_private_config(self):
+        cfg = json.loads((ROOT / "templates/resources.example.json").read_text())
+        self.assertEqual(cfg, {"schema": 2, "memory": None})
+        for name in ["README.md", "WORKFLOW.md", "AGENTS.md", "DEVELOPERS.md"]:
+            content = (ROOT / name).read_text()
+            self.assertNotRegex(content, r"(?i)toolkit|github\.com/|exam-preparation|agent-learn|[A-Z]:\\")
+        for word in ["用户主动调用", "已有授权连接", "不能扩大授权", "不得将私有内容"]:
+            self.assertIn(word, PROTOCOL)
 
-    def test_workflow_contract(self):
-        s = (ROOT / "WORKFLOW.md").read_text()
-        steps = ["Receive task", "Retrieve relevant resources", "Return a snapshot"]
-        self.assertEqual([s.index(x) for x in steps], sorted(s.index(x) for x in steps))
-        for category in ["Memory", "Workflow", "Skill", "Tool", "Reference", "Regression"]:
-            self.assertIn("**" + category + ":**", s)
-        self.assertIn("explicitly invokes", s)
-        self.assertIn("Read-only discovery by default", s)
-        self.assertIn("only when the user explicitly requests that write", s)
-        self.assertIn("A displayed snapshot is not a saved record", s)
-        self.assertIn("By default, show only current progress", s)
-        self.assertIn("On request, expand", s)
-        self.assertIn("private", s)
+    def test_operations(self):
+        rows = [r.split("|")[1:-1] for r in PROTOCOL.splitlines() if r.startswith("| ")]
+        ops = rows[2:7]
+        self.assertEqual([r[-1].strip() for r in ops], ["只读"] * 4 + ["仅确认项"])
+        for row, key in zip(ops, ["普通检索", "完整检索", "建议", "核对", "保存"]):
+            self.assertIn(key, row[0])
+        for rule in ["不留档", "回读验证", "保留旧版", "任意长度", "也可省略", "每次操作都返回表格"]:
+            self.assertIn(rule, PROTOCOL)
 
-    def test_single_discovery_path(self):
-        text = (ROOT / "WORKFLOW.md").read_text(encoding="utf-8")
-        entry = text.split("## Explicit operations", 1)[0]
-        self.assertEqual(re.findall(r"^\d+\. \*\*(.+?)\.\*\*", entry, re.M),
-                         ["Receive task", "Retrieve relevant resources", "Return a snapshot"])
-        self.assertEqual(re.findall(r"^   - \*\*(\w+):\*\*", entry, re.M),
-                         ["Memory", "Workflow", "Skill", "Tool", "Reference", "Regression"])
-        self.assertIn("No default model calls", entry)
-        self.assertIn("Leave the decision to the user", entry)
-
-    def test_exam_preparation_discovery(self):
-        section = (ROOT / "WORKFLOW.md").read_text(encoding="utf-8").split(
-            "## Exam preparation", 1)[1].split("## ", 1)[0]
-        for phrase in ("exam-preparation", "agent-learn", "course entry",
-                       "coverage", "only when relevant", "no write access"):
-            self.assertIn(phrase, section)
-        self.assertNotIn("https://", section)
-
-    def test_full_retrieval_tables(self):
-        s = (ROOT / "WORKFLOW.md").read_text()
-        full = s.split("## Full retrieval (only on explicit request)", 1)[1]
-        memory, resources = full.split("### Resource retrieval", 1)
-        for field in ["Goal", "Snapshot", "Decisions", "History", "Experience", "To-do"]:
-            self.assertIn("| " + field + " |", memory)
-        for field in ["Memory", "Workflow", "Skill", "Tool", "Reference", "Regression"]:
-            self.assertIn("| " + field + " |", resources)
-        self.assertIn("Source / availability", resources)
-        self.assertIn("Full retrieval does not imply permission to write", full)
-        self.assertIn("Ordinary invocations still return a short progress snapshot", full)
-
-    def test_explicit_operations_and_private_entry(self):
-        s = (ROOT / "WORKFLOW.md").read_text()
-        self.assertIn("**Update:** only on an explicit request", s)
-        self.assertIn("**Check memory:** only when explicitly requested", s)
-        self.assertIn("Checking is read-only", s)
-        self.assertIn("maintain affected indexes", s)
-        self.assertIn("reading it back", s)
-        self.assertIn("existing authorized connection only", s)
-        self.assertIn("Names are candidates, not permission", s)
-        for entry in ["INDEX.md", "README.md", "PROJECTS.md"]:
-            self.assertIn(entry, s)
-        self.assertIn("not authority to expand permissions", s)
-        self.assertIn("disclose private data", s)
-        guide = (ROOT / "DEVELOPERS.md").read_text()
-        self.assertIn("not as security boundaries", guide)
-        self.assertIn("entire repository", guide)
-
-if __name__ == "__main__":
-    unittest.main()
+    def test_full_tables(self):
+        for target in ["PROJECTS.md", "workflows/INDEX.md", "skills/INDEX.md"]:
+            self.assertIn(target, PROTOCOL)
+        template = (ROOT / "templates/memory/INDEX.md").read_text()
+        for label in ["项目全表", "资源表", "正式快照目录", "建议新增", "保存结果", "核对"]:
+            block = template.split("## " + label + "\n", 1)[1].split("## ", 1)[0]
+            rows = [line for line in block.splitlines() if line.startswith("|")]
+            self.assertGreaterEqual(len(rows), 3)
+            self.assertEqual(len(set(line.count("|") for line in rows)), 1)
+        for key in ["目标", "进度", "决定", "历史", "经验", "待办", "来源", "版本"]:
+            self.assertIn(key, PROTOCOL)

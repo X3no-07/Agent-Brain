@@ -1,5 +1,47 @@
-# Private memory index
+# Brain 必返表格
 
-Example structure: records/global/, records/<project>/, projects/, skills/. Replace these examples with your own private categories. For a relevant task, list the scope, entry path, source/date and status of records. Keep personal information and project history here, not in the public Agent-Brain repository. Record corrections without silently replacing history; avoid secrets and unnecessary sensitive material. Only authorized clients should access or update this library.
+以下均为虚构示例。按操作选用相应的二级标题和表格，保留所有列。标题下空一行，再写表格。长内容可分行或重复同名表。表格下可自由注明背景与疑点，长短不限，也可以不写。
 
-Prefer a concise current project snapshot with progress, blockers, next step and relevant source pointers. Keep full history and regression evidence separately; read them only when necessary. Only save or update on an explicit user write request.
+## 普通检索
+
+| 对象 | 当前进度或命中项 | 日期 | 来源 | 缺口 |
+| --- | --- | --- | --- | --- |
+| 样例 | 第一次校对完成 | 2026-01-01 | 正式快照 001 | 页码待核对 |
+
+## 项目全表
+
+| 项目 | 目标 | 进度 | 决定 | 历史 | 经验 | 待办 | 证据 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 样例 | 整理文稿 | 第一次校对完成 | 保留原顺序 | 已修订两次 | 旧稿缺页码 | 补页码 | 正式快照 001 |
+
+## 资源表
+
+| 分类 | 名称 | 内容及附件 | 版本 | 来源 | 可用性 |
+| --- | --- | --- | --- | --- | --- |
+| 项目资料 | 原稿 | 样稿及插图 | 001 | 项目档案 | 可读 |
+| 工作流 | 校对 | 逐页检查文本和页码 | 初版 | 工作流索引 | 可读 |
+| Skill | 排版 | 未验证 | 未验证 | 技能索引 | 无权限 |
+
+## 正式快照目录
+
+| 编号 | 日期 | 主题 | 变化 | 原表入口 |
+| --- | --- | --- | --- | --- |
+| 001 | 2026-01-01 | 首次校对 | 完成一轮 | projects/example/snapshots/001.md |
+
+## 建议新增
+
+| 编号 | 建议内容 | 建议位置 | 理由 | 重复或冲突 |
+| --- | --- | --- | --- | --- |
+| 1 | 页码检查 | 校对工作流 | 复用 | 未找到 |
+
+## 保存结果
+
+| 编号 | 操作 | 位置 | 正式版本 | 回读结果或失败原因 |
+| --- | --- | --- | --- | --- |
+| 1 | 添加页码检查 | 校对工作流 | 不适用 | 无写权限，未保存 |
+
+## 核对
+
+| 条目 | 记忆或旧版 | 证据或新版 | 差异 | 来源 |
+| --- | --- | --- | --- | --- |
+| 页码 | 待补 | 已补 | 记忆过期，未修改 | 样稿 |
