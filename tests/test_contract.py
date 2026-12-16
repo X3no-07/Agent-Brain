@@ -36,7 +36,11 @@ class BrainDocs(unittest.TestCase):
         for target in ["PROJECTS.md", "workflows/INDEX.md", "skills/INDEX.md"]:
             self.assertIn(target, PROTOCOL)
         template = (ROOT / "templates/memory/INDEX.md").read_text()
-        for label in ["项目全表", "资源表", "正式快照目录", "建议新增", "保存结果", "核对"]:
+        self.assertNotIn("## 正式快照目录", template)
+        self.assertIn("先只读", PROTOCOL)
+        self.assertIn("未批准不写", PROTOCOL)
+        self.assertIn("合并重复项", PROTOCOL)
+        for label in ["项目全表", "资源表", "建议新增", "保存结果", "核对"]:
             block = template.split("## " + label + "\n", 1)[1].split("## ", 1)[0]
             rows = [line for line in block.splitlines() if line.startswith("|")]
             self.assertGreaterEqual(len(rows), 3)
