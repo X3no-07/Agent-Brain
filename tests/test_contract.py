@@ -16,7 +16,7 @@ class BrainDocs(unittest.TestCase):
 
     def test_private_config(self):
         cfg = json.loads((ROOT / "templates/resources.example.json").read_text())
-        self.assertEqual(cfg, {"schema": 2, "memory": None})
+        self.assertEqual(cfg, {"schema": 3, "repository": None, "ref": None})
         for name in ["README.md", "WORKFLOW.md", "AGENTS.md", "DEVELOPERS.md"]:
             content = (ROOT / name).read_text()
             self.assertNotRegex(content, r"(?i)toolkit|github\.com/|exam-preparation|agent-learn|[A-Z]:\\")
@@ -33,7 +33,7 @@ class BrainDocs(unittest.TestCase):
             self.assertIn(rule, PROTOCOL)
 
     def test_full_tables(self):
-        for target in ["PROJECTS.md", "workflows/INDEX.md", "skills/INDEX.md"]:
+        for target in ["README.md", "AGENTS.md", "docs/STATUS.md"]:
             self.assertIn(target, PROTOCOL)
         template = (ROOT / "templates/memory/INDEX.md").read_text()
         self.assertNotIn("## 正式快照目录", template)

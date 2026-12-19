@@ -55,23 +55,12 @@ class ResponseTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     check("full", x.replace(old, value))
 
-    def test_snapshot_sequence_and_links(self):
+    def test_direct_evidence_without_snapshot(self):
         x = example("full")
-        check("full", x, latest=2)
-        for bad in [x.replace("快照 002", "快照 001"), x.replace("002.md", "001.md"),
-                    x.replace("2026-01-01", "2026-02-30"), x.replace("初稿 · ", ""),
-                    x.replace("002", "003"), x.replace("[原表]", "原表")]:
-            with self.assertRaises(ValueError):
-                check("full", bad)
-        without = "\n".join(s for s in x.splitlines() if not s.startswith("| 快照 "))
-        project, resources = without.split("## 资源表")
-        missing = project.rstrip() + "\n| 快照 | 无权限 |\n\n## 资源表" + resources
-        check("full", missing)
-        for bad in [without, missing, "\n".join(s for s in x.splitlines() if "002" not in s)]:
-            with self.assertRaises(ValueError):
-                check("full", bad, latest=2)
+        self.assertNotIn("快照", x)
+        check("full", x)
         with self.assertRaises(ValueError):
-            check("full", without)
+            check("full", x.replace("| 证据 |", "| 备注 |"))
 
     def test_receipts_match_approval_and_numbers_are_unique(self):
         check("save", example("save"), approved=[1])

@@ -1,3 +1,5 @@
-# Repository development
+# 使用与维护
 
-Maintain the opt-in protocol in WORKFLOW.md. Keep three resource types and table responses with optional notes. Queries never persist. Keep private data, domain-specific instructions and private locators out of this public repository. Run the document tests after edits.
+用户指定 Brain 或要求按本库规则整理项目时，读 [操作协议](WORKFLOW.md) 和 [表格示例](templates/memory/INDEX.md)。先确定目标仓库和分支。本库保存通用方法，不收录用户的项目清单、私人资料或检索结果。
+
+整理项目时按[指南](templates/memory/SETUP.md)复用现有文件。修改本协议时同步模板、校验器和测试，运行 python -B -m unittest discover -s tests -v。
