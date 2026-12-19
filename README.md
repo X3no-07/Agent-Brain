@@ -26,4 +26,6 @@ Brain 只存通用规则，不存私人内容，不维护人工仓库名册；�
 
 给 AI 指明目标仓库和分支，让它读 [操作协议](WORKFLOW.md)。新项目和旧项目共用[整理指南](templates/memory/SETUP.md)。
 
+普通项目可以启用[自动补齐](templates/memory/SETUP.md#自动补齐)。GitHub 在相关文件变化后及每周检查一次。缺入口才补，已有内容保持原样。
+
 [表格示例](templates/memory/INDEX.md) · [校验与测试](DEVELOPERS.md)
