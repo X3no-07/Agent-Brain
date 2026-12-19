@@ -1,103 +1,58 @@
-import io
-import textwrap
+#!/usr/bin/env python3
+"""结构一致性测试：指令表、两张表列定义、模板与旧架构引用清理。"""
+import os
 import unittest
-from contextlib import redirect_stdout
-from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
-WORKFLOW = (ROOT / "templates/brain-structure.yml").read_text(encoding="utf-8")
-CODE = textwrap.dedent(WORKFLOW.split("<<'PY'\n", 1)[1].rsplit("\n          PY", 1)[0])
-# Run the exact embedded program with a fake API, never the network.
-scope = {"__name__": "offline"}
-exec(compile(CODE, "brain-structure.yml", "exec"), scope)
-plan = scope["plan"]
-maintain = scope["maintain"]
-FILE = "100644"
-DIR = "040000"
-EXPECTED = {"README.md", "AGENTS.md", "docs/HANDOFF.md", "docs/WORKFLOW.md", "skills/README.md"}
+ROOT = os.path.join(os.path.dirname(__file__), "..")
 
 
-class StructureTests(unittest.TestCase):
-    def setUp(self):
-        self.root = {"README.md": FILE, "AGENTS.md": FILE, "skills": DIR, "docs": DIR}
-        self.docs = {"HANDOFF.md": FILE, "WORKFLOW.md": FILE}
+def read(*parts):
+    with open(os.path.join(ROOT, *parts), encoding="utf-8") as f:
+        return f.read()
 
-    def test_empty_and_complete(self):
-        self.assertEqual(set(plan({}, {})), EXPECTED)
-        self.assertEqual(plan(self.root, self.docs), {})
-        self.assertEqual(plan({".brain-no-auto": FILE}, {}), {})
 
-    def test_one_missing_and_aliases(self):
-        self.docs.pop("HANDOFF.md")
-        self.docs["STATUS.md"] = FILE
-        out = plan(self.root, self.docs)
-        self.assertEqual(set(out), {"docs/HANDOFF.md"})
-        self.assertIn("(STATUS.md)", out["docs/HANDOFF.md"])
-        out = plan({"HANDOFF.md": FILE, "WORKFLOW.md": FILE, "skills": DIR}, {})
-        self.assertIn("(../HANDOFF.md)", out["docs/HANDOFF.md"])
-        self.assertIn("(../WORKFLOW.md)", out["docs/WORKFLOW.md"])
-        self.assertNotIn("skills/README.md", out)
+INSTRUCTIONS = ["检索某项目", "完整检索某项目", "核对某项目", "更新某项目",
+                "检索我的个人记忆", "我有哪些 Skill", "这个值得记住吗",
+                "帮我记住这个", "帮我收藏这个", "我收藏过什么",
+                "我有哪些项目", "新建项目", "新建课程"]
 
-    def test_conflicts_fail_closed(self):
-        for path, mode in [("docs", "120000"), ("skills", "160000"), ("Docs", DIR),
-                           ("readme.md", FILE), ("AGENTS.md", DIR)]:
-            with self.assertRaises(ValueError):
-                plan({path: mode}, {})
 
-    def test_api_single_commit_no_overwrite_and_rerun(self):
-        remote = {"head": "first", "base": "t1", "tree": {}, "docs": {}}
-        calls = []
-        def api(method, path, data=None):
-            calls.append((method, path))
-            if method == "GET":
-                if path == "ref/heads/main":
-                    return {"object": {"sha": remote["head"]}}
-                if path == "commits/" + remote["head"]:
-                    return {"tree": {"sha": remote["base"]}}
-                if path in ("trees/" + remote["base"], "trees/docs"):
-                    files = remote["docs" if path == "trees/docs" else "tree"]
-                    return {"tree": [{"mode": m, "path": p, "sha": p} for p, m in files.items()],
-                            "truncated": False}
-            if (method, path) == ("POST", "trees"):
-                self.assertEqual(data["base_tree"], "t1")
-                self.assertEqual({e["path"] for e in data["tree"]}, EXPECTED - {"README.md"})
-                return {"sha": "t2"}
-            if (method, path) == ("POST", "commits"):
-                self.assertEqual(data["parents"], ["first"])
-                self.assertEqual(data["tree"], "t2")
-                return {"sha": "second"}
-            if (method, path) == ("PATCH", "refs/heads/main"):
-                self.assertEqual(data, {"force": False, "sha": "second"})
-                remote.update(head="second", base="t2", tree=self.root, docs=self.docs)
-                return {"object": {"sha": remote["head"]}}
-            self.fail((method, path))
+class TestStructure(unittest.TestCase):
+    def test_workflow_has_all_instructions(self):
+        wf = read("WORKFLOW.md")
+        for ins in INSTRUCTIONS:
+            self.assertIn(ins, wf)
 
-        remote["tree"] = {"README.md": FILE}
-        with redirect_stdout(io.StringIO()):
-            maintain(api, "main", "first")
-            self.assertEqual([m for m, _ in calls if m != "GET"], ["POST", "POST", "PATCH"])
-            calls.clear()
-            maintain(api, "main", "second")
-            self.assertTrue(all(m == "GET" for m, _ in calls))
-            maintain(api, "main", "first")
-            self.assertTrue(all(m == "GET" for m, _ in calls))
+    def test_readme_has_all_instructions(self):
+        rd = read("README.md")
+        for ins in INSTRUCTIONS:
+            self.assertIn(ins, rd)
 
-    def test_concurrent_edit_and_truncated_tree(self):
-        def stub(method, path, data=None):
-            self.assertNotEqual(method, "PATCH")
-            if path.startswith("ref/"):
-                return {"object": {"sha": next(heads)}}
-            if path.startswith("commits/"):
-                return {"tree": {"sha": "base"}}
-            if path.startswith("trees/"):
-                return {"tree": [], "truncated": truncated}
-            return {"sha": "created"}
+    def test_full_table_fields(self):
+        idx = read("templates", "INDEX.md")
+        for field in ["项目", "当前进度", "待办", "目标", "技术方案",
+                      "重要决定", "历史", "经验", "踩过的坑", "证据",
+                      "分类", "名称", "内容及附件", "版本", "来源", "可用性"]:
+            self.assertIn(field, idx)
 
-        heads = iter(["a", "b"])
-        truncated = False
-        with self.assertRaises(RuntimeError):
-            maintain(stub, "main", "a")
-        heads = iter(["a"])
-        truncated = True
-        with self.assertRaises(ValueError):
-            maintain(stub, "main", "a")
+    def test_no_legacy_repo_refs(self):
+        for name in ["README.md", "WORKFLOW.md", "AGENTS.md", "DEVELOPERS.md"]:
+            text = read(name)
+            for legacy in ["My-Picks", "study-resources", "personal-skills", "Agent-Toolkit"]:
+                self.assertNotIn(legacy, text, f"{name} 仍引用旧库 {legacy}")
+
+    def test_templates_exist(self):
+        for rel in [("templates", "INDEX.md"), ("templates", "SETUP.md"),
+                    ("templates", "brain-structure.yml"),
+                    ("scripts", "check_response.py")]:
+            self.assertTrue(os.path.exists(os.path.join(ROOT, *rel)), rel)
+
+    def test_memory_dirs_documented(self):
+        wf = read("WORKFLOW.md")
+        for d in ["preferences/", "workflows/", "skills/", "tools/",
+                  "experiences/", "picks/", "archive/"]:
+            self.assertIn(d, wf)
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)

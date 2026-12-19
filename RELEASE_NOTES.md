@@ -1,6 +1,6 @@
 # 当前协议
 
-直接读目标仓库，现场生成两张表，进度随项目提交。见 [操作协议](WORKFLOW.md)。
+三类仓库：Agent-Brain 统一规则，Agent-Memory 个人记忆四合一（偏好、经验、工作流、Skill、工具、精选收藏），普通项目库各自管理（含 `course-` 前缀课程库）。直接读目标仓库，完整检索现场生成项目全表和资源表，进度随项目提交。见[操作协议](WORKFLOW.md)。
 
 ---
 
@@ -8,19 +8,4 @@
 
 # v0.1.0-beta — release notes
 
-Initial public beta of the documented Agent-Brain protocol.
-
-- Opt-in discovery across Memory, Workflow, Skill, Tool, Reference and Regression.
-- Short progress snapshots by default; full project-memory and resource tables on request.
-- Explicit update and read-only memory-check operations.
-- Private resource configuration and authorized sibling-library discovery.
-- Generic Memory and Toolkit templates, developer setup and illustrative on-demand resource reuse scenarios.
-- MIT license for this repository.
-
-## Getting started
-
-Read the [README](README.md) for a quick start and ask your AI to follow [WORKFLOW.md](WORKFLOW.md) with an actual task and authorized resources.
-
-## Limitations
-
-This is a protocol, not an installed search backend, context compactor, security sandbox or agent runtime. Repository checks cover document consistency; actual cross-host retrieval quality, write permissions, context savings and task success require independent verification in each host. Private resources are not included.
+Initial public beta of the documented Agent-Brain protocol. MIT license for this repository. This is a protocol, not an installed search backend, context compactor, security sandbox or agent runtime.
